@@ -154,31 +154,3 @@ Conforme o **Anexo — Roteiro para a Versão Final** da Especificação de Requ
 
 > *Seção reservada para documentação técnica de setup local, variáveis de ambiente (`.env`), migrações de banco de dados e comandos de build/deploy após definição da stack oficial na **Fase 2** (`RNF12`).*
 
-```bash
-# Estrutura prevista para inicialização do ambiente
-git clone <url-do-repositorio>
-cd acre-fardas-producao
-# [A definir: instalação de dependências, configuração de banco e execução]
-
-## 10. Governança e Aprovação
-
-A formalização do sistema e a evolução da especificação de requisitos para a versão definitiva seguem a divisão de responsabilidades definida no documento de requisitos (Seção 3.3, Seção 7.5 e Seção 7.7):
-
-* **Proprietária (Acre Fardas):** Responsável pela aprovação do escopo, das regras de negócio, da homologação final da versão apresentada e da validação do sistema junto à operação.
-* **Funcionários / Operação (Atendimento, Corte, Sublimação e Confecção):** Responsáveis pela validação das funcionalidades operacionais, da facilidade de utilização no dia a dia e da aderência ao fluxo real dos setores.
-* **Equipe de Desenvolvimento:** Responsável pela viabilidade técnica, arquitetura, implementação, execução dos testes e critérios de aceite (`CA01`–`CA37`) e manutenção da solução.
-
-### 10.1. Condições para Homologação e Encerramento da Validação
-
-A versão final será considerada apta para homologação quando atender aos seguintes critérios:
-
-* Todos os requisitos essenciais (`P1`) aprovados estiverem implementados.
-* Os critérios de aceite associados aos requisitos essenciais forem atendidos.
-* As regras de negócio aplicáveis à produção estiverem devidamente validadas.
-* Os dados forem compartilhados corretamente entre dispositivos e setores.
-* Os testes de segurança, integridade e recuperação de dados forem concluídos.
-* Os funcionários conseguirem executar suas atividades essenciais no sistema.
-* Não existirem falhas críticas que impeçam a operação.
-* A proprietária aprovar formalmente a versão apresentada[cite: 12].
-
-> **Registro de Validação:** A Especificação de Requisitos (Versão 1.0, de 25/11/2026) encontra-se em situação de **aguardando validação** pelo representante da Acre Fardas e pela equipe de desenvolvimento, com comprovação dos benefícios industriais prevista por meio da comparação dos indicadores coletados antes e depois da utilização do sistema[cite: 1, 12, 13].
