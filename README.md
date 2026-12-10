@@ -1,6 +1,8 @@
 # Acre Fardas
 
-Aplicação migrada para Next.js, React e TypeScript. A tela principal fica em `src/app/page.tsx`, o layout em `src/app/layout.tsx` e os estilos em `src/app/globals.css`.
+Aplicação web interna de gerenciamento de pedidos e produção, construída com Next.js, React, TypeScript e Supabase. As rotas ficam em `src/app/`, componentes reutilizáveis em `src/components/` e módulos de negócio em `src/features/`. A interface ainda usa `localStorage` como persistência temporária.
+
+Rotas preparadas: `/login`, `/painel`, `/acompanhamento`, `/administracao/usuarios`, `/atendimento/clientes`, `/atendimento/pedidos`, `/corte`, `/sublimacao` e `/confeccao`. Corte, Sublimação e Confecção estão como placeholders; não há autenticação Supabase nem dados compartilhados nesta etapa.
 
 ## Executar localmente
 
