@@ -1,0 +1,1756 @@
+{
+ "projeto": "Acre Fardas — Sistema de Gerenciamento de Pedidos e Produção",
+ "versao_documento": "1.0",
+ "data_documento": "2026-11-25",
+ "status_documento": "proposta para validação",
+ "legenda": {
+  "prioridade": {
+   "P1": "Essencial",
+   "P2": "Importante",
+   "P3": "Melhoria complementar"
+  },
+  "status_doc": {
+   "D": "Definido nas decisões do projeto, homologação formal pendente",
+   "V": "Proposto, necessita validação"
+  },
+  "implementacao_valores": [
+   "nao_avaliado",
+   "implementado",
+   "parcial",
+   "nao_implementado",
+   "descartado"
+  ]
+ },
+ "escopo": [
+  {
+   "id": "E01",
+   "texto": "Gerenciamento de usuários e permissões."
+  },
+  {
+   "id": "E02",
+   "texto": "Cadastro e consulta de clientes."
+  },
+  {
+   "id": "E03",
+   "texto": "Cadastro, edição e consulta de pedidos."
+  },
+  {
+   "id": "E04",
+   "texto": "Gerenciamento de ordens de serviço."
+  },
+  {
+   "id": "E05",
+   "texto": "Registro das especificações das peças."
+  },
+  {
+   "id": "E06",
+   "texto": "Anexação e visualização das artes dos pedidos."
+  },
+  {
+   "id": "E07",
+   "texto": "Registro de informações de pagamento."
+  },
+  {
+   "id": "E08",
+   "texto": "Agrupamento das demandas de corte por cor do tecido."
+  },
+  {
+   "id": "E09",
+   "texto": "Acompanhamento das etapas de produção."
+  },
+  {
+   "id": "E10",
+   "texto": "Consulta de pedidos por setor, situação e prazo."
+  },
+  {
+   "id": "E11",
+   "texto": "Painel administrativo de acompanhamento da operação."
+  },
+  {
+   "id": "E12",
+   "texto": "Histórico de pedidos e atualizações da produção."
+  }
+ ],
+ "fora_de_escopo": [
+  {
+   "id": "L01",
+   "limite": "Loja virtual",
+   "justificativa": "Uso interno da empresa."
+  },
+  {
+   "id": "L02",
+   "limite": "Gestão financeira completa",
+   "justificativa": "Foco nos pedidos e na produção."
+  },
+  {
+   "id": "L03",
+   "limite": "Criação e edição de artes gráficas",
+   "justificativa": "Apenas armazenamento e disponibilização de arquivos."
+  },
+  {
+   "id": "L04",
+   "limite": "Gestão de fornecedores",
+   "justificativa": "Não prioritária para os gargalos identificados."
+  },
+  {
+   "id": "L05",
+   "limite": "Recursos humanos e folha de pagamento",
+   "justificativa": "Não relacionada ao objetivo principal."
+  },
+  {
+   "id": "L06",
+   "limite": "Controle automatizado de máquinas",
+   "justificativa": "Foco no gerenciamento de informações."
+  },
+  {
+   "id": "L07",
+   "limite": "Gestão completa de estoque",
+   "justificativa": "Agrupamento não implica compras ou inventário."
+  },
+  {
+   "id": "L08",
+   "limite": "Gestão de parceiros terceirizados",
+   "justificativa": "Não integra o escopo atual."
+  }
+ ],
+ "atores": [
+  {
+   "id": "A01",
+   "texto": "Administrador — Gerenciar o sistema e acompanhar a operação."
+  },
+  {
+   "id": "A02",
+   "texto": "Atendente — Registrar pedidos, clientes, pagamentos e arquivos de arte."
+  },
+  {
+   "id": "A03",
+   "texto": "Cortador — Consultar demandas de corte e registrar andamento."
+  },
+  {
+   "id": "A04",
+   "texto": "Operador de sublimação — Consultar demandas e registrar execução."
+  },
+  {
+   "id": "A05",
+   "texto": "Funcionário da confecção — Consultar demandas e registrar execução."
+  }
+ ],
+ "requisitos_funcionais": [
+  {
+   "id": "RF01",
+   "modulo": "Autenticação e gerenciamento de usuários",
+   "texto": "O sistema deve permitir autenticação por credenciais individuais.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA01"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF02",
+   "modulo": "Autenticação e gerenciamento de usuários",
+   "texto": "O sistema deve permitir que o administrador cadastre usuários.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA02"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF03",
+   "modulo": "Autenticação e gerenciamento de usuários",
+   "texto": "O sistema deve permitir que o administrador atribua perfis de acesso.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA02"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF04",
+   "modulo": "Autenticação e gerenciamento de usuários",
+   "texto": "O sistema deve permitir que o administrador desative usuários.",
+   "prioridade": "P2",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA02"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF05",
+   "modulo": "Autenticação e gerenciamento de usuários",
+   "texto": "O sistema deve restringir funcionalidades conforme o perfil de acesso.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA02"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF06",
+   "modulo": "Autenticação e gerenciamento de usuários",
+   "texto": "O sistema deve permitir que o usuário encerre sua sessão.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA01"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF07",
+   "modulo": "Administração",
+   "texto": "O sistema deve disponibilizar ao administrador uma visão geral dos pedidos cadastrados.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA03"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF08",
+   "modulo": "Administração",
+   "texto": "O sistema deve apresentar a quantidade de pedidos ativos e concluídos.",
+   "prioridade": "P2",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA03"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF09",
+   "modulo": "Administração",
+   "texto": "O sistema deve permitir consultar o andamento dos pedidos nos diferentes setores.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA03"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF10",
+   "modulo": "Administração",
+   "texto": "O sistema deve identificar visualmente pedidos que ultrapassaram o prazo sem conclusão.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA03"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF11",
+   "modulo": "Administração",
+   "texto": "O sistema deve permitir filtrar pedidos por situação, setor e prazo de entrega.",
+   "prioridade": "P2",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA03"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF12",
+   "modulo": "Administração",
+   "texto": "O sistema deve permitir ao administrador consultar detalhes das ordens de serviço.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA03"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF13",
+   "modulo": "Atendimento — Clientes e pedidos",
+   "texto": "O sistema deve permitir cadastrar clientes com dados de identificação e contato.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA04"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF14",
+   "modulo": "Atendimento — Clientes e pedidos",
+   "texto": "O sistema deve permitir consultar clientes cadastrados.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA04"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF15",
+   "modulo": "Atendimento — Clientes e pedidos",
+   "texto": "O sistema deve permitir atualizar dados dos clientes.",
+   "prioridade": "P2",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA04"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF16",
+   "modulo": "Atendimento — Clientes e pedidos",
+   "texto": "O sistema deve permitir cadastrar pedidos associados a um cliente.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA05"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF17",
+   "modulo": "Atendimento — Clientes e pedidos",
+   "texto": "O sistema deve atribuir um identificador único a cada ordem de serviço.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA05"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF18",
+   "modulo": "Atendimento — Clientes e pedidos",
+   "texto": "O sistema deve permitir registrar a data de entrega acordada com o cliente.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA05"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF19",
+   "modulo": "Atendimento — Clientes e pedidos",
+   "texto": "O sistema deve permitir registrar observações relacionadas ao pedido.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA05"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF20",
+   "modulo": "Atendimento — Clientes e pedidos",
+   "texto": "O sistema deve permitir editar pedidos respeitando as regras de alteração da produção.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA06"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF21",
+   "modulo": "Atendimento — Clientes e pedidos",
+   "texto": "O sistema deve permitir consultar os pedidos anteriores de um cliente.",
+   "prioridade": "P2",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA04"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF22",
+   "modulo": "Atendimento — Clientes e pedidos",
+   "texto": "O sistema deve permitir formalizar a ordem de serviço após a confirmação do pedido.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA05"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF23",
+   "modulo": "Atendimento — Clientes e pedidos",
+   "texto": "O sistema deve permitir cancelar pedidos mediante autorização, preservando seu registro.",
+   "prioridade": "P2",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA06"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF24",
+   "modulo": "Atendimento — Clientes e pedidos",
+   "texto": "O sistema deve impedir a formalização de uma OS quando informações obrigatórias estiverem ausentes.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA07"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF25",
+   "modulo": "Atendimento — Especificações das peças",
+   "texto": "O sistema deve permitir adicionar múltiplos itens a um mesmo pedido.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA08"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF26",
+   "modulo": "Atendimento — Especificações das peças",
+   "texto": "O sistema deve permitir selecionar o tipo de tecido.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA08"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF27",
+   "modulo": "Atendimento — Especificações das peças",
+   "texto": "O sistema deve permitir selecionar a cor do tecido.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA08"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF28",
+   "modulo": "Atendimento — Especificações das peças",
+   "texto": "O sistema deve permitir selecionar o tipo de gola.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA08"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF29",
+   "modulo": "Atendimento — Especificações das peças",
+   "texto": "O sistema deve permitir selecionar o tipo de manga.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA08"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF30",
+   "modulo": "Atendimento — Especificações das peças",
+   "texto": "O sistema deve permitir selecionar o tipo de estampa.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA08"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF31",
+   "modulo": "Atendimento — Especificações das peças",
+   "texto": "O sistema deve permitir selecionar o modelo da peça, como masculino, feminino ou infantil.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA08"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF32",
+   "modulo": "Atendimento — Especificações das peças",
+   "texto": "O sistema deve permitir selecionar o tamanho de cada item.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA08"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF33",
+   "modulo": "Atendimento — Especificações das peças",
+   "texto": "O sistema deve permitir informar a quantidade de peças de cada item.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA08"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF34",
+   "modulo": "Atendimento — Especificações das peças",
+   "texto": "O sistema deve calcular a quantidade total de peças do pedido a partir de seus itens.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA09"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF35",
+   "modulo": "Atendimento — Especificações das peças",
+   "texto": "O sistema deve disponibilizar campos de características gerais acima da relação de itens.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA10"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF36",
+   "modulo": "Atendimento — Especificações das peças",
+   "texto": "O sistema deve preencher os novos itens com os valores definidos nas características gerais.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA10"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF37",
+   "modulo": "Atendimento — Especificações das peças",
+   "texto": "O sistema deve permitir alterar individualmente as características herdadas por um item.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA10"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF38",
+   "modulo": "Atendimento — Especificações das peças",
+   "texto": "O sistema deve impedir o registro de quantidades inferiores a uma unidade ou não inteiras.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA07"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF39",
+   "modulo": "Atendimento — Arte e pagamentos",
+   "texto": "O sistema deve permitir anexar o arquivo da arte à OS pela tela de Atendimento.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA11"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF40",
+   "modulo": "Atendimento — Arte e pagamentos",
+   "texto": "O sistema deve permitir que usuários autorizados visualizem a arte associada à OS.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA11"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF41",
+   "modulo": "Atendimento — Arte e pagamentos",
+   "texto": "O sistema deve permitir substituir o arquivo da arte, respeitando as regras de alteração do pedido.",
+   "prioridade": "P2",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA11"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF42",
+   "modulo": "Atendimento — Arte e pagamentos",
+   "texto": "O sistema deve permitir registrar o valor total acordado para o pedido.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA12"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF43",
+   "modulo": "Atendimento — Arte e pagamentos",
+   "texto": "O sistema deve permitir registrar a forma de pagamento, incluindo PIX, dinheiro e cartão.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA12"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF44",
+   "modulo": "Atendimento — Arte e pagamentos",
+   "texto": "O sistema deve permitir registrar a situação do pagamento.",
+   "prioridade": "P2",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA12"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF45",
+   "modulo": "Corte",
+   "texto": "O sistema deve apresentar as demandas pendentes de corte.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA13"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF46",
+   "modulo": "Corte",
+   "texto": "O sistema deve agrupar os itens pendentes de corte por cor do tecido.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA13"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF47",
+   "modulo": "Corte",
+   "texto": "O sistema deve representar visualmente as cores dos tecidos por amostras acompanhadas dos nomes.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA13"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF48",
+   "modulo": "Corte",
+   "texto": "O sistema deve permitir selecionar uma cor para consultar os pedidos pendentes de corte que a utilizam.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA13"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF49",
+   "modulo": "Corte",
+   "texto": "O sistema deve apresentar a quantidade pendente de corte para cada agrupamento de cor.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA13"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF50",
+   "modulo": "Corte",
+   "texto": "O sistema deve identificar separadamente os diferentes tipos de tecido dentro de um agrupamento de cor.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA14"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF51",
+   "modulo": "Corte",
+   "texto": "O sistema deve apresentar as quantidades de peças por modelo e tamanho.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA14"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF52",
+   "modulo": "Corte",
+   "texto": "O sistema deve disponibilizar ao cortador especificações de tecido, gola, manga e observações relevantes.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA14"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF53",
+   "modulo": "Corte",
+   "texto": "O sistema deve identificar a ordem de serviço de origem de cada item agrupado.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA14"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF54",
+   "modulo": "Corte",
+   "texto": "O sistema deve apresentar o prazo de entrega dos pedidos agrupados.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA14"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF55",
+   "modulo": "Corte",
+   "texto": "O sistema deve permitir registrar a conclusão das demandas de corte.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA15"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF56",
+   "modulo": "Corte",
+   "texto": "O sistema deve permitir registrar quantidades parcialmente cortadas.",
+   "prioridade": "P2",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA15"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF57",
+   "modulo": "Corte",
+   "texto": "O sistema deve atualizar as quantidades pendentes após o registro de conclusão do corte.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA15"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF58",
+   "modulo": "Sublimação",
+   "texto": "O sistema deve apresentar os itens liberados e pendentes de sublimação.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA16"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF59",
+   "modulo": "Sublimação",
+   "texto": "O sistema deve permitir consultar a arte associada à ordem de serviço.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA16"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF60",
+   "modulo": "Sublimação",
+   "texto": "O sistema deve apresentar as especificações e quantidades das peças destinadas à sublimação.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA16"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF61",
+   "modulo": "Sublimação",
+   "texto": "O sistema deve permitir registrar a conclusão da sublimação.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA16"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF62",
+   "modulo": "Sublimação",
+   "texto": "O sistema deve permitir registrar quantidades parcialmente sublimadas.",
+   "prioridade": "P2",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA16"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF63",
+   "modulo": "Confecção",
+   "texto": "O sistema deve apresentar os itens liberados e pendentes de confecção.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA17"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF64",
+   "modulo": "Confecção",
+   "texto": "O sistema deve apresentar a quantidade de peças por modelo e tamanho.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA17"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF65",
+   "modulo": "Confecção",
+   "texto": "O sistema deve apresentar as especificações de tecido, gola e manga das peças.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA17"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF66",
+   "modulo": "Confecção",
+   "texto": "O sistema deve apresentar as observações relevantes para a confecção.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA17"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF67",
+   "modulo": "Confecção",
+   "texto": "O sistema deve permitir registrar a conclusão da confecção.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA17"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF68",
+   "modulo": "Confecção",
+   "texto": "O sistema deve permitir registrar quantidades parcialmente confeccionadas.",
+   "prioridade": "P2",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA17"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF69",
+   "modulo": "Acompanhamento da produção",
+   "texto": "O sistema deve disponibilizar as informações atualizadas de cada pedido aos setores autorizados.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA18"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF70",
+   "modulo": "Acompanhamento da produção",
+   "texto": "O sistema deve registrar a situação das etapas produtivas de cada item.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA19"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF71",
+   "modulo": "Acompanhamento da produção",
+   "texto": "O sistema deve disponibilizar os itens ao setor seguinte conforme as regras de liberação da produção.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA19"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF72",
+   "modulo": "Acompanhamento da produção",
+   "texto": "O sistema deve permitir consultar as etapas concluídas e pendentes de cada pedido.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA18"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF73",
+   "modulo": "Acompanhamento da produção",
+   "texto": "O sistema deve registrar usuário, data e horário das atualizações de produção.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA20"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF74",
+   "modulo": "Acompanhamento da produção",
+   "texto": "O sistema deve preservar o histórico das alterações relevantes nas ordens de serviço.",
+   "prioridade": "P2",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA20"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF75",
+   "modulo": "Acompanhamento da produção",
+   "texto": "O sistema deve permitir registrar a conclusão da produção após a execução das etapas obrigatórias.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA21"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF76",
+   "modulo": "Acompanhamento da produção",
+   "texto": "O sistema deve permitir registrar a entrega do pedido ao cliente.",
+   "prioridade": "P2",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA21"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RF77",
+   "modulo": "Acompanhamento da produção",
+   "texto": "O sistema deve impedir registros de produção que ultrapassem a quantidade autorizada para a etapa.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA22"
+   ],
+   "implementacao": "nao_avaliado"
+  }
+ ],
+ "requisitos_nao_funcionais": [
+  {
+   "id": "RNF01",
+   "categoria": "Usabilidade",
+   "texto": "Pelo menos 90% dos funcionários participantes deverão consultar uma OS sem auxílio após orientação inicial de até 10 minutos.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA23"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RNF02",
+   "categoria": "Desempenho",
+   "texto": "Consulta e cadastro em até 3 segundos em pelo menos 95% das execuções, sob carga e rede definidas na homologação.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA24"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RNF03",
+   "categoria": "Responsividade",
+   "texto": "Funcionalidades essenciais utilizáveis em telas de 360 px e 1366 px, sem sobreposição ou perda de acesso aos controles.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA25"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RNF04",
+   "categoria": "Compatibilidade",
+   "texto": "Funcionalidades essenciais operantes nas versões de Chrome e Edge selecionadas para homologação.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA26"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RNF05",
+   "categoria": "Segurança",
+   "texto": "Impedir acesso a informações e operações não autorizadas, inclusive via API.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA27"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RNF06",
+   "categoria": "Segurança",
+   "texto": "Senhas administradas pelo sistema armazenadas por hash seguro, nunca em texto simples.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA28"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RNF07",
+   "categoria": "Segurança",
+   "texto": "Comunicação em produção por HTTPS.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA29"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RNF08",
+   "categoria": "Integridade",
+   "texto": "Nenhum pedido confirmado como salvo deverá perder informações após reinicialização.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA30"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RNF09",
+   "categoria": "Consistência",
+   "texto": "Alterações simultâneas não deverão provocar perda silenciosa de dados ou duplicidade de registros de produção.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA31"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RNF10",
+   "categoria": "Recuperabilidade",
+   "texto": "Backup diário e restauração testada, com perda máxima proposta de 24 horas.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA32"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RNF11",
+   "categoria": "Acessibilidade",
+   "texto": "Informações essenciais não deverão depender exclusivamente de cores.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA33"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RNF12",
+   "categoria": "Manutenibilidade",
+   "texto": "Código-fonte versionado e documentação de instalação, configuração e execução.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA34"
+   ],
+   "implementacao": "implementado"
+  },
+  {
+   "id": "RNF13",
+   "categoria": "Disponibilidade",
+   "texto": "Disponibilidade mensal mínima proposta de 99% no horário de funcionamento.",
+   "prioridade": "P2",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA35"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RNF14",
+   "categoria": "Privacidade",
+   "texto": "Tratamento de dados pessoais conforme obrigações aplicáveis da LGPD, com acesso restrito e coleta limitada à finalidade.",
+   "prioridade": "P1",
+   "status_doc": "V",
+   "criterios_aceite": [
+    "CA36"
+   ],
+   "implementacao": "nao_avaliado"
+  },
+  {
+   "id": "RNF15",
+   "categoria": "Idioma",
+   "texto": "Telas e mensagens destinadas aos funcionários em português brasileiro.",
+   "prioridade": "P1",
+   "status_doc": "D",
+   "criterios_aceite": [
+    "CA37"
+   ],
+   "implementacao": "nao_avaliado"
+  }
+ ],
+ "regras_negocio": [
+  {
+   "id": "RN01",
+   "texto": "Uma OS deverá estar vinculada a um cliente.",
+   "status_doc": "D"
+  },
+  {
+   "id": "RN02",
+   "texto": "Um pedido somente será formalizado como OS após confirmação pelo cliente.",
+   "status_doc": "D"
+  },
+  {
+   "id": "RN03",
+   "texto": "Uma OS poderá conter múltiplos itens com características diferentes.",
+   "status_doc": "D"
+  },
+  {
+   "id": "RN04",
+   "texto": "A quantidade total de peças corresponderá à soma das quantidades dos itens.",
+   "status_doc": "D"
+  },
+  {
+   "id": "RN05",
+   "texto": "Cada item deverá possuir as especificações necessárias à produção.",
+   "status_doc": "D"
+  },
+  {
+   "id": "RN06",
+   "texto": "A quantidade de cada item será um número inteiro positivo.",
+   "status_doc": "V"
+  },
+  {
+   "id": "RN07",
+   "texto": "Peças da mesma cor poderão ser agrupadas para facilitar o corte.",
+   "status_doc": "D"
+  },
+  {
+   "id": "RN08",
+   "texto": "O agrupamento por cor não deverá descaracterizar diferenças de tecido, tamanho, modelo e demais especificações.",
+   "status_doc": "D"
+  },
+  {
+   "id": "RN09",
+   "texto": "Cada peça agrupada permanecerá vinculada à sua OS de origem.",
+   "status_doc": "D"
+  },
+  {
+   "id": "RN10",
+   "texto": "A organização do corte deverá considerar os prazos comprometidos.",
+   "status_doc": "V"
+  },
+  {
+   "id": "RN11",
+   "texto": "Alterações após o início do corte estarão sujeitas à autorização e avaliação da empresa.",
+   "status_doc": "V"
+  },
+  {
+   "id": "RN12",
+   "texto": "As etapas produtivas poderão variar conforme o tipo de peça e estampa.",
+   "status_doc": "D"
+  },
+  {
+   "id": "RN13",
+   "texto": "A conclusão de uma etapa não implica a conclusão das demais.",
+   "status_doc": "V"
+  },
+  {
+   "id": "RN14",
+   "texto": "A quantidade concluída não poderá ultrapassar a autorizada para a etapa.",
+   "status_doc": "V"
+  },
+  {
+   "id": "RN15",
+   "texto": "A produção somente será concluída quando todos os itens finalizarem as etapas obrigatórias.",
+   "status_doc": "V"
+  },
+  {
+   "id": "RN16",
+   "texto": "As formas de pagamento incluirão PIX, dinheiro e cartão.",
+   "status_doc": "D"
+  },
+  {
+   "id": "RN17",
+   "texto": "Pedidos cancelados não permanecerão nas demandas ativas de produção.",
+   "status_doc": "V"
+  }
+ ],
+ "restricoes": [
+  {
+   "id": "R01",
+   "texto": "Aplicação web de uso interno."
+  },
+  {
+   "id": "R02",
+   "texto": "Não utilizar modelo de gerenciamento baseado no Trello."
+  },
+  {
+   "id": "R03",
+   "texto": "Não haverá tela exclusiva destinada à criação ou edição de artes."
+  },
+  {
+   "id": "R04",
+   "texto": "Anexação de arte pela tela de Atendimento."
+  },
+  {
+   "id": "R05",
+   "texto": "Não haverá campo obrigatório de descrição livre das peças quando as especificações forem suficientes."
+  },
+  {
+   "id": "R06",
+   "texto": "Utilizar o termo “Tipo de estampa”."
+  },
+  {
+   "id": "R07",
+   "texto": "O agrupamento não deverá depender obrigatoriamente da criação manual de lotes de corte ou pacotes de produção."
+  }
+ ],
+ "premissas": [
+  {
+   "id": "PR01",
+   "texto": "A empresa disponibilizará dispositivos adequados aos setores."
+  },
+  {
+   "id": "PR02",
+   "texto": "A empresa possuirá conectividade suficiente para utilizar a aplicação web."
+  },
+  {
+   "id": "PR03",
+   "texto": "Os funcionários receberão orientação inicial."
+  },
+  {
+   "id": "PR04",
+   "texto": "As informações serão mantidas atualizadas pelos responsáveis."
+  },
+  {
+   "id": "PR05",
+   "texto": "A empresa disponibilizará uma relação padronizada de tecidos, cores, modelos, tamanhos, golas, mangas e tipos de estampa."
+  },
+  {
+   "id": "PR06",
+   "texto": "As artes serão produzidas externamente e anexadas à OS."
+  },
+  {
+   "id": "PR07",
+   "texto": "O protótipo servirá como referência, sem substituir a validação dos requisitos."
+  },
+  {
+   "id": "PR08",
+   "texto": "Os setores terão acesso a uma fonte de dados compartilhada."
+  }
+ ],
+ "pendencias": [
+  {
+   "id": "PV01",
+   "texto": "Definir campos obrigatórios para formalizar OS.",
+   "responsavel_proposto": "Atendimento",
+   "decisao_provisoria_sugerida": "Obrigatórios para formalizar: cliente; prazo de entrega; ao menos 1 item; cada item com tecido, cor, gola, manga, tipo de estampa, modelo, tamanho e quantidade inteira ≥ 1 (RF24, RN01, RN05, RN06). Pagamento não bloqueia a formalização."
+  },
+  {
+   "id": "PV02",
+   "texto": "Definir permissões de cada perfil.",
+   "responsavel_proposto": "Administração",
+   "decisao_provisoria_sugerida": "Matriz de permissões em um único arquivo/tabela de configuração. Padrão: Administrador = tudo; Atendente = clientes, pedidos/OS, itens, arte, pagamento e consulta; Cortador = tela Corte + leitura de OS; Sublimação = tela Sublimação + ver arte; Confecção = tela Confecção."
+  },
+  {
+   "id": "PV03",
+   "texto": "Determinar quando o corte pode iniciar antes da aprovação da arte.",
+   "responsavel_proposto": "Atendimento e Corte",
+   "decisao_provisoria_sugerida": "Não condicionar o corte à aprovação da arte; item fica liberado para corte quando a OS é formalizada. Concentrar a regra em uma função de liberação."
+  },
+  {
+   "id": "PV04",
+   "texto": "Definir sequência produtiva por tipo de estampa.",
+   "responsavel_proposto": "Produção",
+   "decisao_provisoria_sugerida": "Roteiro por tipo de estampa configurável (tabela). Padrão inicial editável: com sublimação = corte → sublimação → confecção; sem sublimação = corte → confecção."
+  },
+  {
+   "id": "PV05",
+   "texto": "Confirmar necessidade de controle parcial de quantidades.",
+   "responsavel_proposto": "Produção",
+   "decisao_provisoria_sugerida": "Modelar produção por quantidade desde o início (autorizada x concluída por item e etapa). Concluir tudo = registrar a quantidade restante. Parcial (RF56, RF62, RF68) ativo, atrás de uma flag de configuração."
+  },
+  {
+   "id": "PV06",
+   "texto": "Definir funcionalidades definitivas da Sublimação.",
+   "responsavel_proposto": "Sublimação",
+   "decisao_provisoria_sugerida": "Implementar RF58–RF62 como escritos."
+  },
+  {
+   "id": "PV07",
+   "texto": "Definir alterações e cancelamentos após início da produção.",
+   "responsavel_proposto": "Administração",
+   "decisao_provisoria_sugerida": "Após qualquer registro de produção no item: edição de especificações e cancelamento somente por Administrador, sempre com histórico (RF74)."
+  },
+  {
+   "id": "PV08",
+   "texto": "Confirmar situações de pagamento e pagamentos parciais.",
+   "responsavel_proposto": "Atendimento e Administração",
+   "decisao_provisoria_sugerida": "Situação do pagamento como lista extensível: pendente, parcial, pago."
+  },
+  {
+   "id": "PV09",
+   "texto": "Definir formatos e limites de arquivos de arte.",
+   "responsavel_proposto": "Desenvolvimento e Design",
+   "decisao_provisoria_sugerida": "Formatos padrão PNG, JPG e PDF; limite padrão 20 MB; ambos em constantes de configuração."
+  },
+  {
+   "id": "PV10",
+   "texto": "Definir tratamento de urgências nos agrupamentos.",
+   "responsavel_proposto": "Corte e Administração",
+   "decisao_provisoria_sugerida": "Sem marcação manual de urgência: ordenar/destacar por prazo (mais próximo e atrasado primeiro) dentro do agrupamento, com texto além de cor (RNF11)."
+  },
+  {
+   "id": "PV11",
+   "texto": "Confirmar acesso direto do designer.",
+   "responsavel_proposto": "Design",
+   "decisao_provisoria_sugerida": "Sem acesso e sem perfil para o designer."
+  },
+  {
+   "id": "PV12",
+   "texto": "Aprovar metas dos RNFs.",
+   "responsavel_proposto": "Administração e Desenvolvimento",
+   "decisao_provisoria_sugerida": "Usar as metas dos RNFs como estão na seção 6."
+  },
+  {
+   "id": "PV13",
+   "texto": "Definir identificação física das peças entre setores.",
+   "responsavel_proposto": "Produção",
+   "decisao_provisoria_sugerida": "Fora do sistema. Apenas exibir número da OS e do item em todas as telas de produção."
+  },
+  {
+   "id": "PV14",
+   "texto": "Confirmar funcionalidades de conferência, finalização e entrega.",
+   "responsavel_proposto": "Administração",
+   "decisao_provisoria_sugerida": "Implementar RF75 (conclusão da produção) e RF76 (entrega); sem etapa separada de conferência."
+  },
+  {
+   "id": "PV15",
+   "texto": "Validar informações da terceira entrevista.",
+   "responsavel_proposto": "Desenvolvimento",
+   "decisao_provisoria_sugerida": "Sem ação para o agent."
+  },
+  {
+   "id": "PV16",
+   "texto": "Definir infraestrutura, hospedagem, carga e condições de homologação.",
+   "responsavel_proposto": "Desenvolvimento",
+   "decisao_provisoria_sugerida": "Hospedagem indefinida: toda configuração por variáveis de ambiente; documentar instalação e execução (RNF12)."
+  }
+ ],
+ "criterios_aceite": [
+  {
+   "id": "CA01",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF01",
+    "RF06"
+   ],
+   "criterio": "Usuário com credenciais válidas acessa e encerra sessão; credenciais inválidas não concedem acesso."
+  },
+  {
+   "id": "CA02",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF02",
+    "RF03",
+    "RF04",
+    "RF05"
+   ],
+   "criterio": "Administrador cadastra, atribui perfil e desativa usuários; usuário comum não executa operações administrativas não autorizadas."
+  },
+  {
+   "id": "CA03",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF07",
+    "RF08",
+    "RF09",
+    "RF10",
+    "RF11",
+    "RF12"
+   ],
+   "criterio": "Painel apresenta pedidos e quantidades correspondentes aos registros, respeita filtros e identifica atrasos."
+  },
+  {
+   "id": "CA04",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF13",
+    "RF14",
+    "RF15",
+    "RF21"
+   ],
+   "criterio": "Cliente cadastrado pode ser localizado e atualizado; pedidos anteriores podem ser consultados."
+  },
+  {
+   "id": "CA05",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF16",
+    "RF17",
+    "RF18",
+    "RF19",
+    "RF22"
+   ],
+   "criterio": "Após preenchimento válido e confirmação, OS com identificador único é armazenada com cliente, prazo e observações."
+  },
+  {
+   "id": "CA06",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF20",
+    "RF23"
+   ],
+   "criterio": "Alterações e cancelamentos autorizados são registrados; operações proibidas são impedidas."
+  },
+  {
+   "id": "CA07",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF24",
+    "RF38"
+   ],
+   "criterio": "Impedir formalização com campos obrigatórios ausentes e rejeitar quantidades inválidas."
+  },
+  {
+   "id": "CA08",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF25",
+    "RF26",
+    "RF27",
+    "RF28",
+    "RF29",
+    "RF30",
+    "RF31",
+    "RF32",
+    "RF33"
+   ],
+   "criterio": "Uma OS armazena itens com diferentes tecidos, cores, golas, mangas, estampas, modelos, tamanhos e quantidades."
+  },
+  {
+   "id": "CA09",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF34"
+   ],
+   "criterio": "Itens de 20, 15 e 10 peças resultam em total de 45 peças."
+  },
+  {
+   "id": "CA10",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF35",
+    "RF36",
+    "RF37"
+   ],
+   "criterio": "Novo item herda características gerais; alteração individual não modifica indevidamente os demais."
+  },
+  {
+   "id": "CA11",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF39",
+    "RF40",
+    "RF41"
+   ],
+   "criterio": "Arte de formato permitido pode ser anexada e visualizada por usuários autorizados; substituição respeita regras aprovadas."
+  },
+  {
+   "id": "CA12",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF42",
+    "RF43",
+    "RF44"
+   ],
+   "criterio": "Informações comerciais e forma de pagamento são armazenadas e consultadas corretamente."
+  },
+  {
+   "id": "CA13",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF45",
+    "RF46",
+    "RF47",
+    "RF48",
+    "RF49"
+   ],
+   "criterio": "Dois pedidos azuis de 20 e 30 peças pendentes aparecem na seleção azul, totalizando 50 peças, sem outras cores."
+  },
+  {
+   "id": "CA14",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF50",
+    "RF51",
+    "RF52",
+    "RF53",
+    "RF54"
+   ],
+   "criterio": "Itens da mesma cor com tecidos distintos permanecem separados, com quantidades, especificações, OS de origem e prazo."
+  },
+  {
+   "id": "CA15",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF55",
+    "RF56",
+    "RF57"
+   ],
+   "criterio": "Conclusão atualiza demandas pendentes sem duplicidade; se aprovado controle parcial, descontar apenas quantidade executada."
+  },
+  {
+   "id": "CA16",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF58",
+    "RF59",
+    "RF60",
+    "RF61",
+    "RF62"
+   ],
+   "criterio": "Sublimação apresenta demandas aplicáveis e liberadas, com arte e especificações; conclusão atualiza andamento."
+  },
+  {
+   "id": "CA17",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF63",
+    "RF64",
+    "RF65",
+    "RF66",
+    "RF67",
+    "RF68"
+   ],
+   "criterio": "Confecção apresenta demandas aplicáveis e liberadas, especificações e quantidades; conclusão atualiza andamento."
+  },
+  {
+   "id": "CA18",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF69",
+    "RF72"
+   ],
+   "criterio": "Após alteração confirmada, outro usuário autorizado consulta os dados atualizados sem recadastrar o pedido."
+  },
+  {
+   "id": "CA19",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF70",
+    "RF71"
+   ],
+   "criterio": "Conclusão de etapa disponibiliza itens às etapas seguintes aplicáveis, conforme roteiro aprovado."
+  },
+  {
+   "id": "CA20",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF73",
+    "RF74"
+   ],
+   "criterio": "Alteração relevante identifica OS, usuário, data, horário e atualização realizada."
+  },
+  {
+   "id": "CA21",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF75",
+    "RF76"
+   ],
+   "criterio": "Impedir conclusão da produção com etapas obrigatórias pendentes e permitir registro de entrega conforme regras aprovadas."
+  },
+  {
+   "id": "CA22",
+   "tipo": "funcional",
+   "requisitos": [
+    "RF77"
+   ],
+   "criterio": "Para demanda autorizada de 50 peças, impedir registros de conclusão superiores a 50."
+  },
+  {
+   "id": "CA23",
+   "tipo": "nao_funcional",
+   "requisitos": [
+    "RNF01"
+   ],
+   "metodo_verificacao": "Teste de usabilidade com funcionários representativos; registrar percentual de conclusão sem auxílio."
+  },
+  {
+   "id": "CA24",
+   "tipo": "nao_funcional",
+   "requisitos": [
+    "RNF02"
+   ],
+   "metodo_verificacao": "Testes de desempenho nas condições acordadas; verificar percentil 95 dos tempos de resposta."
+  },
+  {
+   "id": "CA25",
+   "tipo": "nao_funcional",
+   "requisitos": [
+    "RNF03"
+   ],
+   "metodo_verificacao": "Testar funcionalidades essenciais nas resoluções definidas."
+  },
+  {
+   "id": "CA26",
+   "tipo": "nao_funcional",
+   "requisitos": [
+    "RNF04"
+   ],
+   "metodo_verificacao": "Executar testes funcionais nos navegadores selecionados."
+  },
+  {
+   "id": "CA27",
+   "tipo": "nao_funcional",
+   "requisitos": [
+    "RNF05"
+   ],
+   "metodo_verificacao": "Tentar acessar recursos e operações não autorizadas pela interface e API."
+  },
+  {
+   "id": "CA28",
+   "tipo": "nao_funcional",
+   "requisitos": [
+    "RNF06"
+   ],
+   "metodo_verificacao": "Inspecionar o mecanismo de armazenamento das senhas."
+  },
+  {
+   "id": "CA29",
+   "tipo": "nao_funcional",
+   "requisitos": [
+    "RNF07"
+   ],
+   "metodo_verificacao": "Verificar HTTPS no ambiente de produção."
+  },
+  {
+   "id": "CA30",
+   "tipo": "nao_funcional",
+   "requisitos": [
+    "RNF08"
+   ],
+   "metodo_verificacao": "Cadastrar pedidos, reiniciar a aplicação e verificar persistência."
+  },
+  {
+   "id": "CA31",
+   "tipo": "nao_funcional",
+   "requisitos": [
+    "RNF09"
+   ],
+   "metodo_verificacao": "Simular atualizações simultâneas e verificar consistência."
+  },
+  {
+   "id": "CA32",
+   "tipo": "nao_funcional",
+   "requisitos": [
+    "RNF10"
+   ],
+   "metodo_verificacao": "Verificar backups e realizar teste de restauração."
+  },
+  {
+   "id": "CA33",
+   "tipo": "nao_funcional",
+   "requisitos": [
+    "RNF11"
+   ],
+   "metodo_verificacao": "Verificar identificação textual de cores, situações e informações essenciais."
+  },
+  {
+   "id": "CA34",
+   "tipo": "nao_funcional",
+   "requisitos": [
+    "RNF12"
+   ],
+   "metodo_verificacao": "Reproduzir instalação e execução com documentação técnica e repositório."
+  },
+  {
+   "id": "CA35",
+   "tipo": "nao_funcional",
+   "requisitos": [
+    "RNF13"
+   ],
+   "metodo_verificacao": "Monitorar disponibilidade durante horário acordado."
+  },
+  {
+   "id": "CA36",
+   "tipo": "nao_funcional",
+   "requisitos": [
+    "RNF14"
+   ],
+   "metodo_verificacao": "Revisar coleta, armazenamento, permissões e procedimentos de dados pessoais."
+  },
+  {
+   "id": "CA37",
+   "tipo": "nao_funcional",
+   "requisitos": [
+    "RNF15"
+   ],
+   "metodo_verificacao": "Inspecionar telas e mensagens destinadas aos funcionários."
+  }
+ ]
+}
