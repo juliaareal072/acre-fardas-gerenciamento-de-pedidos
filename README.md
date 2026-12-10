@@ -1,20 +1,33 @@
 # Acre Fardas
 
-Aplicação migrada para Next.js, React e TypeScript. A tela principal fica em `src/app/page.tsx`, o layout em `src/app/layout.tsx` e os estilos em `src/app/globals.css`.
+Aplicação web interna de gerenciamento de pedidos e produção, construída com Next.js, React, TypeScript e Supabase. As rotas ficam em `src/app/`, componentes reutilizáveis em `src/components/` e módulos de negócio em `src/features/`. A interface ainda usa `localStorage` como persistência temporária.
+
+Rotas preparadas: `/login`, `/painel`, `/acompanhamento`, `/administracao/usuarios`, `/atendimento/clientes`, `/atendimento/pedidos`, `/corte`, `/sublimacao` e `/confeccao`. Corte, Sublimação e Confecção estão como placeholders; não há autenticação Supabase nem dados compartilhados nesta etapa.
 
 ## Executar localmente
 
-Requisitos: Node.js 20.9 ou superior e npm.
+Requisitos: Node.js 20.9 ou superior e npm. Clone o repositório, instale as dependências e inicie o servidor:
 
 ```powershell
-npm install
+npm ci
 npm run dev
 ```
 
-Depois, acesse http://localhost:3000 no navegador. Para gerar e executar a versão de produção:
+Depois, acesse http://localhost:3000 no navegador.
+
+O arquivo `.env.example` documenta as variáveis públicas usadas pelos clientes Supabase. Para configurar um ambiente Supabase, copie-o para `.env.local` e substitua os valores pelos do projeto; não versione credenciais. A interface atual ainda usa dados locais no navegador e não depende de uma conexão Supabase configurada.
+
+Para validar o código:
 
 ```powershell
+npm run lint
+npm run typecheck
 npm run build
+```
+
+Para executar a versão de produção:
+
+```powershell
 npm start
 ```
 
