@@ -260,7 +260,6 @@ export default function Aplicacao() {
       </section>
     </>;
   }
-
   const detailOrder = (stage?: StageId) => {
     if (!selectedOrder) return;
     setDb((prev) => ({ ...prev, orders: prev.orders.map((o) => o.id !== selectedOrder.id || !stage || o.stage === stage ? o : { ...o, stage, logs: [...o.logs, { at: today(), code: o.code, stage: stageLabel(stage), note: stage === "entregue" ? "Pedido marcado como entregue" : `Etapa atualizada para ${stageLabel(stage)}`, by: prev.session?.name ?? "Administrador" }] }) }));
@@ -273,4 +272,3 @@ export default function Aplicacao() {
     {selectedOrder && <div className="modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setModal(null); }}><section className="modal" role="dialog" aria-modal="true"><header className="modal-head"><div><div className="modal-brand">ORDEM DE SERVIÇO · {selectedOrder.code}</div><h2>{selectedOrder.clientName}</h2><p>{selectedOrder.description}</p></div><button className="icon-close" onClick={() => setModal(null)}>×</button></header><div className="modal-body"><div className="commercial-grid"><Stat label="Prazo" value={fmtDate(selectedOrder.due)} /><Stat label="Produção" value={`${selectedOrder.pieces} peças`} /><Stat label="Valor do pedido" value={money(selectedOrder.total)} /><Stat label="Recebido" value={money(selectedOrder.paid)} /></div><Field label="Etapa de produção"><select id="detail-stage" defaultValue={selectedOrder.stage}>{stages.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}<option value="entregue">Entregue</option></select></Field>{selectedOrder.notes && <p className="footnote">{selectedOrder.notes}</p>}<div className="section-label">HISTÓRICO</div>{selectedOrder.logs.slice().reverse().map((l, i) => <p className="footnote" key={i}>{fmtDate(l.at)} · {l.stage} — {l.note} · {l.by}</p>)}</div><footer className="modal-foot"><button className="button danger" onClick={() => { if (confirm("Excluir esta ordem de serviço?")) { setDb((prev) => ({ ...prev, orders: prev.orders.filter((o) => o.id !== selectedOrder.id) })); setModal(null); notify("OS excluída"); } }}>Excluir OS</button><span style={{ flex: 1 }} /><button className="button" onClick={() => setModal(null)}>Fechar</button><button className="button primary" onClick={() => detailOrder((document.getElementById("detail-stage") as HTMLSelectElement).value as StageId)}>Atualizar etapa</button></footer></section></div>}
   </>;
 }
-

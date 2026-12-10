@@ -28,4 +28,3 @@ export function podeAcessarRota(perfil: string, href: string) {
     (permitida) => rota === permitida || rota.startsWith(`${permitida}/`),
   ) ?? false;
 }
-
