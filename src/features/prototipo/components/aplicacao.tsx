@@ -1,13 +1,17 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import { FormEvent, useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { Empty, Field, Nav, Stat, Brand } from "@/components/ui";
+import { Field, Nav, Stat, Brand } from "@/components/ui";
 import { formatarData, formatarMoeda } from "@/lib/formatadores";
+import type { Client, Database, ModalState, Order, OrderItem, Stage, StageId, User } from "@/lib/types";
+import { ListaClientes } from "@/features/clientes/components/lista-clientes";
+import { PainelGerencial } from "@/features/painel/components/painel-gerencial";
+import { ListaPedidos } from "@/features/pedidos/components/lista-pedidos";
+import { ListaApontamentos } from "@/features/producao/components/lista-apontamentos";
+import { ListaUsuarios } from "@/features/usuarios/components/lista-usuarios";
 import { persistirBanco } from "../actions/salvar-banco";
 import { carregarBancoLocal } from "../queries/local-storage";
-import type { Client, Database, ModalState, Order, OrderItem, Stage, StageId, User } from "../types";
 
 const stages: Stage[] = [
   { id: "corte", label: "Corte" }, { id: "confeccao", label: "Confecção" },
@@ -106,11 +110,8 @@ export default function Aplicacao() {
   }, [pathname, router]);
   useEffect(() => { if (!toast) return; const timer = window.setTimeout(() => setToast(""), 2500); return () => window.clearTimeout(timer); }, [toast]);
   const notify = (message: string) => setToast(message);
-  const openOrders = useMemo(() => db.orders.filter((o) => o.stage !== "entregue"), [db.orders]);
   const selectedOrder = modal?.kind === "detail" ? db.orders.find((o) => o.id === modal.id) : undefined;
   const closeModal = () => setModal(null);
-  const head = (eyebrow: string, title: string, subtitle: string, action?: React.ReactNode) => <div className="page-top"><div><p className="eyebrow">{eyebrow}</p><h1 className="page-title">{title}</h1><p className="page-subtitle">{subtitle}</p></div>{action && <div className="actions">{action}</div>}</div>;
-  const button = (label: string, onClick: () => void, primary = false) => <button className={`button ${primary ? "primary" : ""}`} onClick={onClick}>{label}</button>;
   const detail = (id: string) => router.push(`/atendimento/pedidos/${encodeURIComponent(id)}`);
 
   function saveRecord(event: FormEvent<HTMLFormElement>) {
@@ -150,115 +151,47 @@ export default function Aplicacao() {
 
   let content: React.ReactNode;
   if (route === "quadro") {
-    const query = search.toLocaleLowerCase("pt-BR");
-    let items = openOrders.filter((o) => (!query || `${o.code} ${o.clientName} ${o.description}`.toLocaleLowerCase("pt-BR").includes(query)) && (!stageFilter || o.stage === stageFilter) && (!subroute || o.stage === subroute) && (!deadlineFilter || (deadlineFilter === "late" ? o.due < today() : o.due <= new Date(Date.now() + 7 * 864e5).toLocaleDateString("en-CA"))));
-    items = [...items].sort((a, b) => sort === "deadline" ? a.due.localeCompare(b.due) : b.created.localeCompare(a.created));
-    const cols = subroute ? stages.filter((s) => s.id === subroute) : stages.slice(0, 4);
-    content = <>{head("PRODUÇÃO", "Quadro de pedidos", "Acompanhe todas as OS em aberto e o andamento por etapa.", button("＋ Nova OS", () => db.clients.length ? setModal({ kind: "order" }) : notify("Cadastre um cliente antes de abrir uma OS"), true))}<div className="filter-row"><div className="search"><input placeholder="Buscar por OS, cliente ou descrição" value={search} onChange={(e) => setSearch(e.target.value)} /></div><select className="toolbar-select" value={stageFilter} onChange={(e) => setStageFilter(e.target.value)}><option value="">Todas as etapas</option>{stages.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}</select><select className="toolbar-select" value={deadlineFilter} onChange={(e) => setDeadlineFilter(e.target.value)}><option value="">Qualquer prazo</option><option value="late">Atrasados</option><option value="soon">Próximos 7 dias</option></select><select className="toolbar-select" value={sort} onChange={(e) => setSort(e.target.value)}><option value="recent">Mais recentes</option><option value="deadline">Menor prazo</option></select></div><div className="kanban">{cols.map((s) => { const list = items.filter((o) => o.stage === s.id); return <section className="kanban-col" key={s.id}><div className="kanban-head"><span>{s.label}</span><small>{list.length}</small></div>{list.length ? list.map((o) => <article key={o.id} className="order-card" onClick={() => detail(o.id)}><b>{o.code} · {o.clientName}</b><small>{o.description}<br />{o.pieces} peças · entrega {fmtDate(o.due)}</small></article>) : <div className="kanban-empty">{items.length ? "Nenhuma OS nesta etapa" : "Nenhuma OS encontrada"}</div>}</section>; })}</div></>;
+    content = <ListaPedidos
+      orders={db.orders.filter((order) => order.stage !== "entregue")}
+      stages={stages}
+      search={search}
+      onSearch={setSearch}
+      stageFilter={stageFilter}
+      onStageFilter={setStageFilter}
+      deadlineFilter={deadlineFilter}
+      onDeadlineFilter={setDeadlineFilter}
+      sort={sort}
+      onSort={setSort}
+      subroute={subroute}
+      onNewOrder={() => db.clients.length ? setModal({ kind: "order" }) : notify("Cadastre um cliente antes de abrir uma OS")}
+      onSelectOrder={detail}
+    />;
   } else if (route === "clientes") {
-    const q = search.toLocaleLowerCase("pt-BR"); const clients = db.clients.filter((c) => `${c.name} ${c.phone} ${c.address} ${c.district}`.toLocaleLowerCase("pt-BR").includes(q));
-    content = <>{head("CADASTROS", "Clientes", "Um cadastro de cliente, vários pedidos vinculados.", button("＋ Novo cliente", () => setModal({ kind: "client" }), true))}<div className="filter-row"><div className="search"><input placeholder="Buscar cliente" value={search} onChange={(e) => setSearch(e.target.value)} /></div></div><div className="table-wrap"><table className="data-table"><thead><tr><th>NOME / RAZÃO SOCIAL</th><th>ENDEREÇO</th><th>BAIRRO</th><th>TELEFONE</th><th>PEDIDOS</th><th>CADASTRADO EM</th></tr></thead><tbody>{clients.length ? clients.map((c) => <tr key={c.id}><td><strong>{c.name}</strong></td><td>{c.address || "—"}</td><td>{c.district || "—"}</td><td>{c.phone || "—"}</td><td>{db.orders.filter((o) => o.clientId === c.id).length}</td><td>{fmtDate(c.created)}</td></tr>) : <Empty colSpan={6} title={q ? "Nenhum cliente encontrado" : "Nenhum cliente cadastrado"} />}</tbody></table></div></>;
+    content = <ListaClientes clients={db.clients} orders={db.orders} search={search} onSearch={setSearch} onNewClient={() => setModal({ kind: "client" })} />;
   } else if (route === "usuarios") {
-    const q = search.toLocaleLowerCase("pt-BR"); const users = db.users.filter((u) => `${u.name} ${u.email}`.toLocaleLowerCase("pt-BR").includes(q));
-    content = <>{head("ADMINISTRAÇÃO", "Gerenciar usuários", "Cadastre funcionários e defina o perfil de acesso.", button("＋ Novo usuário", () => setModal({ kind: "user" }), true))}<div className="filter-row"><div className="search"><input placeholder="Buscar por nome ou e-mail" value={search} onChange={(e) => setSearch(e.target.value)} /></div></div><div className="table-wrap"><table className="data-table"><thead><tr><th>NOME</th><th>E-MAIL</th><th>PERFIL</th><th>SITUAÇÃO</th><th>AÇÕES</th></tr></thead><tbody>{users.map((u) => <tr key={u.id}><td><strong>{u.name}</strong></td><td>{u.email}</td><td>{u.role}</td><td><span className={`badge ${u.active ? "" : "neutral"}`}>{u.active ? "Ativo" : "Inativo"}</span></td><td><div className="row-actions"><button className="tool-button" onClick={() => setModal({ kind: "user", record: u })}>Editar</button><button className="tool-button red" onClick={() => { setDb((prev) => ({ ...prev, users: prev.users.map((x) => x.id === u.id ? { ...x, active: !x.active } : x) })); notify(u.active ? "Usuário desativado" : "Usuário ativado"); }}>{u.active ? "Desativar" : "Ativar"}</button></div></td></tr>)}</tbody></table></div></>;
+    content = <ListaUsuarios
+      users={db.users}
+      search={search}
+      onSearch={setSearch}
+      onNewUser={() => setModal({ kind: "user" })}
+      onEditUser={(user) => setModal({ kind: "user", record: user })}
+      onToggleUser={(user) => {
+        setDb((prev) => ({ ...prev, users: prev.users.map((item) => item.id === user.id ? { ...item, active: !item.active } : item) }));
+        notify(user.active ? "Usuário desativado" : "Usuário ativado");
+      }}
+    />;
   } else if (route === "apontamentos") {
-    const logs = db.orders.flatMap((o) => o.logs).sort((a, b) => b.at.localeCompare(a.at));
-    content = <>{head("PRODUÇÃO", "Apontamentos", "Histórico das movimentações registradas nas ordens de serviço.", <a className="button" href="#quadro">Ver pedidos</a>)}<div className="table-wrap"><table className="data-table"><thead><tr><th>DATA</th><th>ORDEM DE SERVIÇO</th><th>ETAPA</th><th>APONTAMENTO</th><th>RESPONSÁVEL</th></tr></thead><tbody>{logs.map((l, i) => <tr key={`${l.code}-${i}`}><td>{fmtDate(l.at)}</td><td>{l.code}</td><td>{l.stage}</td><td>{l.note}</td><td>{l.by}</td></tr>)}{!logs.length && <Empty colSpan={5} title="Nenhum apontamento registrado" />}</tbody></table></div></>;
+    content = <ListaApontamentos logs={db.orders.flatMap((order) => order.logs)} />;
   } else {
-    const late = openOrders.filter((o) => o.due < today()); const next = openOrders.filter((o) => o.due >= today() && o.due <= new Date(Date.now() + 7 * 864e5).toLocaleDateString("en-CA")); const readyOrders = openOrders.filter((o) => o.stage === "pronta");
-    const endPeriod = period === "month" ? today().slice(0, 7) : today().slice(0, 4);
-    const reportOrders = openOrders.filter((o) => period === "all" || (period === "month" ? o.created.slice(0, 7) === endPeriod : o.created.slice(0, 4) === endPeriod));
-    const limit = new Date(Date.now() + 7 * 864e5).toLocaleDateString("en-CA");
-    const agenda = openOrders.filter((o) => agendaFilter === "late" ? o.due < today() : agendaFilter === "week" ? o.due >= today() && o.due <= limit : agendaFilter === "ready" ? o.stage === "pronta" : o.due <= limit).sort((a, b) => a.due.localeCompare(b.due)).slice(0, 5);
-    content = <>
-      <section className="hero">
-        <div>
-          <h1>Painel gerencial</h1>
-          <p>Acompanhe prazos, produção e recebimentos da Acre Fardas.</p>
-        </div>
-      </section>
-      <div className="stat-grid">
-        <Stat label="OS em aberto" value={openOrders.length} note={`${openOrders.reduce((n, o) => n + o.pieces, 0)} peças nessas OS`} />
-        <Stat label="OS atrasadas" value={late.length} note="Prazo vencido e OS ainda aberta" />
-        <Stat label="Próximos 7 dias" value={next.length} note="Prazos de hoje até daqui a 7 dias" />
-        <Stat label="Prontas para entrega" value={readyOrders.length} note="Aguardando envio ou retirada" accent />
-      </div>
-      <div className="section-grid">
-        <section className="panel">
-          <div className="panel-head">
-            <div>
-              <h2>Filas de produção</h2>
-              <p className="panel-note">Peças disponíveis para baixa por etapa.</p>
-            </div>
-          </div>
-          <ul className="queue-list">
-            {stages.slice(0, 4).map((stage) => {
-              const list = openOrders.filter((order) => order.stage === stage.id);
-              const href = `/acompanhamento/${stage.id}`;
-              return (
-                <li key={stage.id}>
-                  <Link className="queue-name" href={href}><span className="queue-dot" />{stage.label}</Link>
-                  <Link className="queue-count" href={href}>{list.reduce((total, order) => total + order.pieces, 0)} peças · {list.length} OS</Link>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="footnote">Uma OS pode aparecer em mais de uma fila. A conferência é liberada quando a OS inteira está pronta.</p>
-        </section>
-        <section className="panel">
-          <div className="panel-head">
-            <div>
-              <h2>Agenda de entregas</h2>
-              <p className="panel-note">Abra uma OS para ver a ficha do pedido.</p>
-            </div>
-            <select className="toolbar-select" value={agendaFilter} onChange={(e) => setAgendaFilter(e.target.value)}>
-              <option value="due">Atrasados e próximos</option>
-              <option value="late">Atrasados</option>
-              <option value="week">Próximos 7 dias</option>
-              <option value="ready">Prontas para entrega</option>
-            </select>
-          </div>
-          {agenda.length ? (
-            <div className="table-wrap">
-              <table className="data-table">
-                <thead><tr><th>OS / CLIENTE</th><th>PRAZO</th><th>ETAPA</th></tr></thead>
-                <tbody>
-                  {agenda.map((order) => (
-                    <tr key={order.id}>
-                      <td><button className="tool-button" onClick={() => detail(order.id)}>{order.code} · {order.clientName}</button></td>
-                      <td>{fmtDate(order.due)}</td>
-                      <td><span className="badge">{stageLabel(order.stage)}</span></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : <div className="empty-state"><strong>Nenhuma OS neste filtro</strong></div>}
-        </section>
-      </div>
-      <section className="panel">
-        <div className="panel-head">
-          <div>
-            <h2>Pedidos e recebimentos</h2>
-            <p className="panel-note">Período pela data do pedido.</p>
-          </div>
-          <label>Pedidos de &nbsp;
-            <select className="toolbar-select" value={period} onChange={(e) => setPeriod(e.target.value)}>
-              <option value="all">Todo o histórico</option>
-              <option value="month">Este mês</option>
-              <option value="year">Este ano</option>
-            </select>
-          </label>
-        </div>
-        <div className="commercial-grid">
-          <Stat label="Pedidos registrados" value={reportOrders.length} note={`${reportOrders.reduce((n, o) => n + o.pieces, 0)} peças · ${new Set(reportOrders.map((o) => o.clientId)).size} clientes`} />
-          <Stat label="Valor dos pedidos" value={money(reportOrders.reduce((n, o) => n + o.total, 0))} note="Total das OS do período" />
-          <Stat label="Valor recebido" value={money(reportOrders.reduce((n, o) => n + o.paid, 0))} note="Informado nas fichas" />
-          <Stat label="Saldo a receber" value={money(reportOrders.reduce((n, o) => n + o.total - o.paid, 0))} note="Valor dos pedidos menos o recebido" />
-        </div>
-        <div className="dashboard-link"><Link className="link" href="/acompanhamento/apontamentos">Apontamentos</Link></div>
-      </section>
-    </>;
+    content = <PainelGerencial
+      orders={db.orders}
+      stages={stages}
+      period={period}
+      onPeriod={setPeriod}
+      agendaFilter={agendaFilter}
+      onAgendaFilter={setAgendaFilter}
+      onSelectOrder={detail}
+    />;
   }
   const detailOrder = (stage?: StageId) => {
     if (!selectedOrder) return;

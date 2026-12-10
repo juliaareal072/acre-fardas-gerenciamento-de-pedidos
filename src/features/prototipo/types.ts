@@ -1,9 +1,11 @@
-export type StageId = "corte" | "confeccao" | "personalizacao" | "conferencia" | "pronta" | "entregue";
-export type Stage = { id: StageId; label: string };
-export type User = { id: string; name: string; email: string; role: string; active: boolean };
-export type Client = { id: string; name: string; phone: string; address: string; district: string; created: string };
-export type Log = { at: string; code: string; stage: string; note: string; by: string };
-export type OrderItem = { format: string; size: string; quantity: number; fabric: string; color: string; collar: string; print: string };
-export type Order = { id: string; code: string; clientId: string; clientName: string; due: string; description: string; pieces: number; stage: StageId; total: number; paid: number; notes: string; created: string; logs: Log[]; items?: OrderItem[]; delivery?: string; payment?: string; art?: string };
-export type Database = { users: User[]; clients: Client[]; orders: Order[]; session: { name: string; role: string } | null };
-export type ModalState = { kind: "client"; record?: Client } | { kind: "user"; record?: User } | { kind: "order"; record?: Order } | { kind: "detail"; id: string } | null;
+export type {
+  Client,
+  Database,
+  Log,
+  ModalState,
+  Order,
+  OrderItem,
+  Stage,
+  StageId,
+  User,
+} from "@/lib/types";
