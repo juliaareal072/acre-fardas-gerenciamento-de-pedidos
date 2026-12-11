@@ -39,6 +39,7 @@ export default async function LoginPage({
     campos: "Preencha o e-mail e a senha.",
     credenciais: "E-mail ou senha inválidos.",
     inativo: "Este usuário está desativado.",
+    supabase: "O endereço do projeto Supabase não foi encontrado. Confira a Project URL e a chave pública do mesmo projeto no arquivo .env.local e reinicie o servidor.",
   };
 
   return (

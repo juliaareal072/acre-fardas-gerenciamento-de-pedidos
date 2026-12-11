@@ -17,6 +17,7 @@ export async function entrar(formData: FormData) {
       code: error.code ?? "desconhecido",
       status: error.status,
     });
+    if (error.status === 404) redirect("/login?erro=supabase");
     redirect("/login?erro=credenciais");
   }
 

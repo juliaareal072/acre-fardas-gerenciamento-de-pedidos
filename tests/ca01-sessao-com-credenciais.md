@@ -14,6 +14,7 @@
 4. Selecione Sair e confirme o redirecionamento para `/login`.
 5. Tente abrir diretamente `/painel` após sair e confirme o redirecionamento para `/login`.
 6. Para uma tentativa inválida, confirme que o terminal do servidor registra o código e o status retornados pelo Supabase, sem registrar e-mail, senha ou chave.
+7. Com a Project URL inválida, confirme que a tela solicita a correção da configuração Supabase, em vez de indicar credenciais inválidas.
 
 ## Resultado
 
