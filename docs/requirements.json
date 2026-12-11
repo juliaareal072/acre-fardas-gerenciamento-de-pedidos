@@ -200,7 +200,7 @@
    "criterios_aceite": [
     "CA01"
    ],
-   "implementacao": "parcial"
+   "implementacao": "implementado"
   },
   {
    "id": "RF07",
@@ -508,7 +508,7 @@
    "criterios_aceite": [
     "CA09"
    ],
-   "implementacao": "parcial"
+   "implementacao": "implementado"
   },
   {
    "id": "RF35",

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./orders.css";
 
 export const metadata: Metadata = {
   title: "Acre Fardas | Painel de produção",

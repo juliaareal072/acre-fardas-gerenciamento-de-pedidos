@@ -4,6 +4,7 @@ import { PerfilProvider } from "@/components/permission-provider";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseEstaConfigurado } from "@/lib/config";
 import { Brand } from "@/components/ui";
+import { AppShell } from "@/components/shell/app-shell";
 
 export default async function LayoutAplicacao({ children }: { children: ReactNode }) {
   if (!supabaseEstaConfigurado()) {
@@ -47,5 +48,6 @@ export default async function LayoutAplicacao({ children }: { children: ReactNod
     confeccao: "Confecção",
   };
 
-  return <PerfilProvider perfil={mapaPerfis[perfil.papel] ?? "Atendente"}>{children}</PerfilProvider>;
+  const papel = mapaPerfis[perfil.papel] ?? "Atendente";
+  return <PerfilProvider perfil={papel}><AppShell nome={perfil.nome ?? user.email ?? "Usuário"} papel={papel}>{children}</AppShell></PerfilProvider>;
 }

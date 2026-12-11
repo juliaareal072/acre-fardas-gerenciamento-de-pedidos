@@ -1,0 +1,36 @@
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.orders-toolbar{margin:0 0 20px}
+.orders-tabs{display:flex;align-items:center;gap:24px;border-bottom:1px solid var(--line)}
+.orders-tab{display:inline-flex;align-items:center;gap:8px;padding:12px 2px;color:#71817e;font-weight:600;border-bottom:2px solid transparent}
+.orders-tab.active{color:var(--green);border-color:var(--green)}
+.orders-tab span{border-radius:99px;padding:2px 7px;background:#e8f3ef;color:var(--green);font-size:11px}
+.orders-summary{margin:14px 0;color:#71817e;font-size:12px}
+.orders-summary strong{color:#405a55}
+.orders-filters{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:14px}
+.orders-filters label{display:block}
+.orders-filters input,.orders-filters select{min-height:40px;border:1px solid #dfe7e5;border-radius:8px;background:#fff;color:#405a55;padding:9px 11px;font-size:12px}
+.orders-search{flex:1;min-width:200px}
+.orders-search input{width:100%}
+.orders-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.order-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 19px;box-shadow:0 5px 16px rgba(20,55,49,.035)}
+.order-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.order-reference{margin:0;color:#70817d;font-size:11px;font-weight:600}
+.order-reference span{padding:0 3px;color:#a0aaa7}
+.order-status{flex:none;border-radius:99px;padding:5px 9px;background:#eaf4f0;color:#36705e;font-size:10px;font-weight:700}
+.order-status.cancelled{background:#faecea;color:#a3453f}
+.order-card h2{margin:14px 0;color:#214640;font:700 17px Manrope,sans-serif}
+.order-card-info{display:flex;align-items:center;gap:14px;min-height:48px;padding:12px 0;border-top:1px solid #eef1f0;border-bottom:1px solid #eef1f0}
+.order-quantity{display:grid;gap:2px;min-width:49px}
+.order-quantity span{color:#889591;font-size:9px;font-weight:700;letter-spacing:.7px}
+.order-quantity strong{color:#244640;font-size:16px}
+.order-deadline{margin:0;color:#71817e;font-size:11px}
+.order-deadline strong{color:#52645f;font-weight:600}
+.order-deadline.overdue,.order-deadline.overdue strong{color:#a3453f}
+.order-card-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.order-card-actions .button{padding:8px 12px;font-size:11px}
+.orders-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:270px;padding:30px 18px;text-align:center;background:#fff;border:1px dashed #dce6e3;border-radius:12px}
+.orders-empty-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:10px;border-radius:50%;background:#f0f6f3;color:#69877e;font-size:19px}
+.orders-empty h2{margin:4px 0;color:#31544d;font:700 17px Manrope,sans-serif}
+.orders-empty p{margin:5px 0 16px;color:#7d8a87;font-size:12px}
+@media(max-width:850px){.orders-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.orders-filters{align-items:stretch}.orders-search{flex-basis:100%}.orders-filters label:not(.orders-search){flex:1}.orders-filters select{width:100%}.orders-filters>.button{flex:1}.orders-tabs{gap:18px}.order-card{padding:15px}.order-card-head{flex-wrap:wrap}}
