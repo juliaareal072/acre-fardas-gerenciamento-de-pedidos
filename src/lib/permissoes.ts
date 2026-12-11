@@ -12,6 +12,7 @@ const rotasLegadas: Record<string, string> = {
   "#quadro": "/atendimento/pedidos",
   "#clientes": "/atendimento/clientes",
   "#usuarios": "/administracao/usuarios",
+  "#apontamentos": "/acompanhamento/apontamentos",
 };
 
 export function rotaDeNavegacao(href: string) {
