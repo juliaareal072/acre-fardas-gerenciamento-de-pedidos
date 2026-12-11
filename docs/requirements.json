@@ -387,7 +387,7 @@
    "criterios_aceite": [
     "CA06"
    ],
-   "implementacao": "nao_implementado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF24",
@@ -398,7 +398,7 @@
    "criterios_aceite": [
     "CA07"
    ],
-   "implementacao": "nao_implementado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF25",
@@ -519,7 +519,7 @@
    "criterios_aceite": [
     "CA10"
    ],
-   "implementacao": "nao_implementado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF36",
@@ -530,7 +530,7 @@
    "criterios_aceite": [
     "CA10"
    ],
-   "implementacao": "nao_implementado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF37",
@@ -541,7 +541,7 @@
    "criterios_aceite": [
     "CA10"
    ],
-   "implementacao": "nao_implementado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF38",
@@ -552,7 +552,7 @@
    "criterios_aceite": [
     "CA07"
    ],
-   "implementacao": "nao_implementado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF39",
@@ -563,7 +563,7 @@
    "criterios_aceite": [
     "CA11"
    ],
-   "implementacao": "nao_implementado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF40",
@@ -574,7 +574,7 @@
    "criterios_aceite": [
     "CA11"
    ],
-   "implementacao": "nao_implementado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF41",
@@ -585,7 +585,7 @@
    "criterios_aceite": [
     "CA11"
    ],
-   "implementacao": "nao_implementado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF42",
@@ -1155,32 +1155,38 @@
   {
    "id": "RN01",
    "texto": "Uma OS deverá estar vinculada a um cliente.",
-   "status_doc": "D"
+   "status_doc": "D",
+   "implementacao": "parcial"
   },
   {
    "id": "RN02",
    "texto": "Um pedido somente será formalizado como OS após confirmação pelo cliente.",
-   "status_doc": "D"
+   "status_doc": "D",
+   "implementacao": "parcial"
   },
   {
    "id": "RN03",
    "texto": "Uma OS poderá conter múltiplos itens com características diferentes.",
-   "status_doc": "D"
+   "status_doc": "D",
+   "implementacao": "parcial"
   },
   {
    "id": "RN04",
    "texto": "A quantidade total de peças corresponderá à soma das quantidades dos itens.",
-   "status_doc": "D"
+   "status_doc": "D",
+   "implementacao": "parcial"
   },
   {
    "id": "RN05",
    "texto": "Cada item deverá possuir as especificações necessárias à produção.",
-   "status_doc": "D"
+   "status_doc": "D",
+   "implementacao": "parcial"
   },
   {
    "id": "RN06",
    "texto": "A quantidade de cada item será um número inteiro positivo.",
-   "status_doc": "V"
+   "status_doc": "V",
+   "implementacao": "parcial"
   },
   {
    "id": "RN07",
@@ -1230,12 +1236,14 @@
   {
    "id": "RN16",
    "texto": "As formas de pagamento incluirão PIX, dinheiro e cartão.",
-   "status_doc": "D"
+   "status_doc": "D",
+   "implementacao": "parcial"
   },
   {
    "id": "RN17",
    "texto": "Pedidos cancelados não permanecerão nas demandas ativas de produção.",
-   "status_doc": "V"
+   "status_doc": "V",
+   "implementacao": "parcial"
   }
  ],
  "restricoes": [
