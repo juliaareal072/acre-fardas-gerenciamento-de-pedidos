@@ -1,8 +1,11 @@
 import { createBrowserClient } from "@supabase/ssr";
 
 export function createClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
+
   return createBrowserClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    url && key ? url : "http://127.0.0.1:54321",
+    key || "chave-anon-local-sem-configuracao",
   );
 }

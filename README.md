@@ -17,6 +17,8 @@ Depois, acesse http://localhost:3000 no navegador.
 
 O arquivo `.env.example` documenta as variáveis públicas usadas pelos clientes Supabase. Para configurar um ambiente Supabase, copie-o para `.env.local` e substitua os valores pelos do projeto; não versione credenciais. A interface atual ainda usa dados locais no navegador e não depende de uma conexão Supabase configurada.
 
+Se as variáveis não estiverem configuradas, o projeto abre uma tela informativa em vez de interromper a execução. Configure `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`, reinicie `npm run dev` e aplique as migrações em `supabase/migrations/`.
+
 Para validar o código:
 
 ```powershell

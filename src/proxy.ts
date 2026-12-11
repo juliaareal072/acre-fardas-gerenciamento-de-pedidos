@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { podeAcessarRota } from "@/lib/permissoes";
+import { supabaseEstaConfigurado } from "@/lib/config";
 
 const mapaPerfis: Record<string, string> = {
   administrador: "Administrador",
@@ -12,6 +13,7 @@ const mapaPerfis: Record<string, string> = {
 
 export async function proxy(request: NextRequest) {
   const response = NextResponse.next({ request: { headers: request.headers } });
+  if (!supabaseEstaConfigurado()) return response;
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,

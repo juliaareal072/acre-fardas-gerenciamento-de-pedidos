@@ -2,14 +2,34 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { entrar } from "./actions";
 import { Brand } from "@/components/ui";
+import { supabaseEstaConfigurado } from "@/lib/config";
 
 export default async function LoginPage({
   searchParams,
 }: {
   searchParams: Promise<{ erro?: string }>;
 }) {
-  const supabase = await createClient();
   const params = await searchParams;
+
+  if (!supabaseEstaConfigurado()) {
+    return (
+      <main className="login-page">
+        <section className="login-card">
+          <Brand />
+          <h1>Configuração necessária</h1>
+          <p className="login-note" role="alert">
+            Configure o projeto Supabase em <code>.env.local</code> antes de entrar no sistema.
+          </p>
+          <p className="login-note">
+            Copie <code>.env.example</code>, preencha <code>NEXT_PUBLIC_SUPABASE_URL</code> e
+            <code> NEXT_PUBLIC_SUPABASE_ANON_KEY</code> e reinicie o servidor.
+          </p>
+        </section>
+      </main>
+    );
+  }
+
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
