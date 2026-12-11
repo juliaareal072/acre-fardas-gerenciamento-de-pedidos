@@ -1,19 +1,31 @@
-"use client";
-
-import { useEffect, useState, type ReactNode } from "react";
+import { redirect } from "next/navigation";
+import type { ReactNode } from "react";
 import { PerfilProvider } from "@/components/permission-provider";
-import { carregarPerfilLocal } from "@/features/prototipo/queries/local-storage";
+import { createClient } from "@/lib/supabase/server";
 
-export default function LayoutAplicacao({ children }: { children: ReactNode }) {
-  const [perfil, setPerfil] = useState("Administrador");
+export default async function LayoutAplicacao({ children }: { children: ReactNode }) {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
-  useEffect(() => {
-    try {
-      setPerfil(carregarPerfilLocal());
-    } catch (error) {
-      console.error("Não foi possível carregar o perfil local.", error);
-    }
-  }, []);
+  if (!user) redirect("/login");
 
-  return <PerfilProvider perfil={perfil}>{children}</PerfilProvider>;
+  const { data: perfil } = await supabase
+    .from("perfis")
+    .select("nome, papel, ativo")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (!perfil?.ativo) redirect("/login?erro=inativo");
+
+  const mapaPerfis: Record<string, string> = {
+    administrador: "Administrador",
+    atendente: "Atendente",
+    cortador: "Cortador",
+    sublimacao: "Operador de sublimação",
+    confeccao: "Confecção",
+  };
+
+  return <PerfilProvider perfil={mapaPerfis[perfil.papel] ?? "Atendente"}>{children}</PerfilProvider>;
 }

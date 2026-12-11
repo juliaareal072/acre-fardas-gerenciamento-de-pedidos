@@ -145,7 +145,7 @@
    "criterios_aceite": [
     "CA01"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF02",
@@ -156,7 +156,7 @@
    "criterios_aceite": [
     "CA02"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF03",
@@ -167,7 +167,7 @@
    "criterios_aceite": [
     "CA02"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF04",
@@ -178,7 +178,7 @@
    "criterios_aceite": [
     "CA02"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF05",
@@ -189,7 +189,7 @@
    "criterios_aceite": [
     "CA02"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF06",
@@ -200,7 +200,7 @@
    "criterios_aceite": [
     "CA01"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF07",
@@ -211,7 +211,7 @@
    "criterios_aceite": [
     "CA03"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF08",
@@ -222,7 +222,7 @@
    "criterios_aceite": [
     "CA03"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF09",
@@ -233,7 +233,7 @@
    "criterios_aceite": [
     "CA03"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF10",
@@ -244,7 +244,7 @@
    "criterios_aceite": [
     "CA03"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF11",
@@ -255,7 +255,7 @@
    "criterios_aceite": [
     "CA03"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF12",
@@ -266,7 +266,7 @@
    "criterios_aceite": [
     "CA03"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF13",
@@ -277,7 +277,7 @@
    "criterios_aceite": [
     "CA04"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF14",
@@ -288,7 +288,7 @@
    "criterios_aceite": [
     "CA04"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF15",
@@ -299,7 +299,7 @@
    "criterios_aceite": [
     "CA04"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF16",
@@ -310,7 +310,7 @@
    "criterios_aceite": [
     "CA05"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF17",
@@ -321,7 +321,7 @@
    "criterios_aceite": [
     "CA05"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF18",
@@ -332,7 +332,7 @@
    "criterios_aceite": [
     "CA05"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF19",
@@ -343,7 +343,7 @@
    "criterios_aceite": [
     "CA05"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF20",
@@ -354,7 +354,7 @@
    "criterios_aceite": [
     "CA06"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF21",
@@ -365,7 +365,7 @@
    "criterios_aceite": [
     "CA04"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF22",
@@ -376,7 +376,7 @@
    "criterios_aceite": [
     "CA05"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF23",
@@ -387,7 +387,7 @@
    "criterios_aceite": [
     "CA06"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF24",
@@ -398,7 +398,7 @@
    "criterios_aceite": [
     "CA07"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF25",
@@ -409,7 +409,7 @@
    "criterios_aceite": [
     "CA08"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF26",
@@ -420,7 +420,7 @@
    "criterios_aceite": [
     "CA08"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF27",
@@ -431,7 +431,7 @@
    "criterios_aceite": [
     "CA08"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF28",
@@ -442,7 +442,7 @@
    "criterios_aceite": [
     "CA08"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF29",
@@ -453,7 +453,7 @@
    "criterios_aceite": [
     "CA08"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF30",
@@ -464,7 +464,7 @@
    "criterios_aceite": [
     "CA08"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF31",
@@ -475,7 +475,7 @@
    "criterios_aceite": [
     "CA08"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF32",
@@ -486,7 +486,7 @@
    "criterios_aceite": [
     "CA08"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF33",
@@ -497,7 +497,7 @@
    "criterios_aceite": [
     "CA08"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF34",
@@ -508,7 +508,7 @@
    "criterios_aceite": [
     "CA09"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF35",
@@ -519,7 +519,7 @@
    "criterios_aceite": [
     "CA10"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF36",
@@ -530,7 +530,7 @@
    "criterios_aceite": [
     "CA10"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF37",
@@ -541,7 +541,7 @@
    "criterios_aceite": [
     "CA10"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF38",
@@ -552,7 +552,7 @@
    "criterios_aceite": [
     "CA07"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF39",
@@ -563,7 +563,7 @@
    "criterios_aceite": [
     "CA11"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF40",
@@ -574,7 +574,7 @@
    "criterios_aceite": [
     "CA11"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF41",
@@ -585,7 +585,7 @@
    "criterios_aceite": [
     "CA11"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF42",
@@ -596,7 +596,7 @@
    "criterios_aceite": [
     "CA12"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF43",
@@ -607,7 +607,7 @@
    "criterios_aceite": [
     "CA12"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF44",
@@ -618,7 +618,7 @@
    "criterios_aceite": [
     "CA12"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF45",
@@ -629,7 +629,7 @@
    "criterios_aceite": [
     "CA13"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF46",
@@ -640,7 +640,7 @@
    "criterios_aceite": [
     "CA13"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF47",
@@ -651,7 +651,7 @@
    "criterios_aceite": [
     "CA13"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF48",
@@ -662,7 +662,7 @@
    "criterios_aceite": [
     "CA13"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF49",
@@ -673,7 +673,7 @@
    "criterios_aceite": [
     "CA13"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF50",
@@ -684,7 +684,7 @@
    "criterios_aceite": [
     "CA14"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF51",
@@ -695,7 +695,7 @@
    "criterios_aceite": [
     "CA14"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF52",
@@ -706,7 +706,7 @@
    "criterios_aceite": [
     "CA14"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF53",
@@ -717,7 +717,7 @@
    "criterios_aceite": [
     "CA14"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF54",
@@ -728,7 +728,7 @@
    "criterios_aceite": [
     "CA14"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF55",
@@ -739,7 +739,7 @@
    "criterios_aceite": [
     "CA15"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF56",
@@ -750,7 +750,7 @@
    "criterios_aceite": [
     "CA15"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF57",
@@ -761,7 +761,7 @@
    "criterios_aceite": [
     "CA15"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF58",
@@ -772,7 +772,7 @@
    "criterios_aceite": [
     "CA16"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF59",
@@ -783,7 +783,7 @@
    "criterios_aceite": [
     "CA16"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF60",
@@ -794,7 +794,7 @@
    "criterios_aceite": [
     "CA16"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF61",
@@ -805,7 +805,7 @@
    "criterios_aceite": [
     "CA16"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF62",
@@ -816,7 +816,7 @@
    "criterios_aceite": [
     "CA16"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF63",
@@ -827,7 +827,7 @@
    "criterios_aceite": [
     "CA17"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF64",
@@ -838,7 +838,7 @@
    "criterios_aceite": [
     "CA17"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF65",
@@ -849,7 +849,7 @@
    "criterios_aceite": [
     "CA17"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF66",
@@ -860,7 +860,7 @@
    "criterios_aceite": [
     "CA17"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF67",
@@ -871,7 +871,7 @@
    "criterios_aceite": [
     "CA17"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF68",
@@ -882,7 +882,7 @@
    "criterios_aceite": [
     "CA17"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF69",
@@ -893,7 +893,7 @@
    "criterios_aceite": [
     "CA18"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF70",
@@ -904,7 +904,7 @@
    "criterios_aceite": [
     "CA19"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF71",
@@ -915,7 +915,7 @@
    "criterios_aceite": [
     "CA19"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF72",
@@ -926,7 +926,7 @@
    "criterios_aceite": [
     "CA18"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF73",
@@ -937,7 +937,7 @@
    "criterios_aceite": [
     "CA20"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF74",
@@ -948,7 +948,7 @@
    "criterios_aceite": [
     "CA20"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF75",
@@ -959,7 +959,7 @@
    "criterios_aceite": [
     "CA21"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   },
   {
    "id": "RF76",
@@ -970,7 +970,7 @@
    "criterios_aceite": [
     "CA21"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RF77",
@@ -981,7 +981,7 @@
    "criterios_aceite": [
     "CA22"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_implementado"
   }
  ],
  "requisitos_nao_funcionais": [
@@ -1038,7 +1038,7 @@
    "criterios_aceite": [
     "CA27"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RNF06",
@@ -1049,7 +1049,7 @@
    "criterios_aceite": [
     "CA28"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RNF07",
@@ -1071,7 +1071,7 @@
    "criterios_aceite": [
     "CA30"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RNF09",
@@ -1104,7 +1104,7 @@
    "criterios_aceite": [
     "CA33"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   },
   {
    "id": "RNF12",
@@ -1115,7 +1115,7 @@
    "criterios_aceite": [
     "CA34"
    ],
-   "implementacao": "implementado"
+   "implementacao": "parcial"
   },
   {
    "id": "RNF13",
@@ -1148,7 +1148,7 @@
    "criterios_aceite": [
     "CA37"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "parcial"
   }
  ],
  "regras_negocio": [

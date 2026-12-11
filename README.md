@@ -2,7 +2,7 @@
 
 Aplicação web interna de gerenciamento de pedidos e produção, construída com Next.js, React, TypeScript e Supabase. As rotas ficam em `src/app/`, componentes reutilizáveis em `src/components/` e módulos de negócio em `src/features/`. A interface ainda usa `localStorage` como persistência temporária.
 
-Rotas preparadas: `/login`, `/painel`, `/acompanhamento`, `/administracao/usuarios`, `/atendimento/clientes`, `/atendimento/pedidos`, `/corte`, `/sublimacao` e `/confeccao`. Corte, Sublimação e Confecção estão como placeholders; não há autenticação Supabase nem dados compartilhados nesta etapa.
+Rotas preparadas: `/login`, `/painel`, `/acompanhamento`, `/administracao/usuarios`, `/atendimento/clientes`, `/atendimento/pedidos`, `/corte`, `/sublimacao` e `/confeccao`. Corte, Sublimação e Confecção estão como placeholders. A autenticação Supabase e o perfil compartilhado estão preparados pela migração inicial; os dados operacionais ainda usam `localStorage`.
 
 ## Executar localmente
 
