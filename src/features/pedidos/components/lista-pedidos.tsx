@@ -16,6 +16,7 @@ type Props = {
   sort: string;
   onSort: (value: string) => void;
   subroute: string;
+  canCreateOrder: boolean;
   onNewOrder: () => void;
   onSelectOrder: (id: string) => void;
 };
@@ -41,7 +42,7 @@ export function ListaPedidos(props: Props) {
         eyebrow="PRODUÇÃO"
         title="Quadro de pedidos"
         subtitle="Acompanhe todas as OS em aberto e o andamento por etapa."
-        action={<button className="button primary" onClick={props.onNewOrder}>＋ Nova OS</button>}
+        action={props.canCreateOrder ? <button className="button primary" onClick={props.onNewOrder}>＋ Nova OS</button> : undefined}
       />
       <div className="filter-row">
         <div className="search">

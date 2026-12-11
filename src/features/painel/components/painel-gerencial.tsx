@@ -126,7 +126,6 @@ export function PainelGerencial({ orders, stages, period, onPeriod, agendaFilter
           <Stat label="Valor recebido" value={formatarMoeda(reportOrders.reduce((total, order) => total + order.paid, 0))} note="Informado nas fichas" />
           <Stat label="Saldo a receber" value={formatarMoeda(reportOrders.reduce((total, order) => total + order.total - order.paid, 0))} note="Valor dos pedidos menos o recebido" />
         </div>
-        <div className="dashboard-link"><Link className="link" href="/acompanhamento/apontamentos">Apontamentos</Link></div>
       </section>
     </>
   );
