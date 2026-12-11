@@ -12,6 +12,13 @@ export async function entrar(formData: FormData) {
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
 
-  if (error) redirect("/login?erro=credenciais");
+  if (error) {
+    console.error("Falha ao autenticar no Supabase.", {
+      code: error.code ?? "desconhecido",
+      status: error.status,
+    });
+    redirect("/login?erro=credenciais");
+  }
+
   redirect("/painel");
 }

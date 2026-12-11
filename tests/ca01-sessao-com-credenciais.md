@@ -13,6 +13,7 @@
 3. Informe credenciais válidas de um usuário ativo e confirme o redirecionamento para `/painel`.
 4. Selecione Sair e confirme o redirecionamento para `/login`.
 5. Tente abrir diretamente `/painel` após sair e confirme o redirecionamento para `/login`.
+6. Para uma tentativa inválida, confirme que o terminal do servidor registra o código e o status retornados pelo Supabase, sem registrar e-mail, senha ou chave.
 
 ## Resultado
 
