@@ -1,5 +1,9 @@
 export type Perfil = "Administrador" | "Atendente" | "Cortador" | "Operador de sublimação" | "Confecção";
 
+export function rotaInicialPorPerfil(papel: string) {
+  return papel === "administrador" ? "/painel" : "/acompanhamento";
+}
+
 const rotasPorPerfil: Record<Exclude<Perfil, "Administrador">, string[]> = {
   Atendente: ["/acompanhamento", "/atendimento/clientes", "/atendimento/pedidos"],
   Cortador: ["/acompanhamento", "/corte"],

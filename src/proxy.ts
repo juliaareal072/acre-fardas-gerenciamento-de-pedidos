@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
-import { podeAcessarRota } from "@/lib/permissoes";
+import { podeAcessarRota, rotaInicialPorPerfil } from "@/lib/permissoes";
 import { supabaseEstaConfigurado } from "@/lib/config";
 
 const mapaPerfis: Record<string, string> = {
@@ -41,12 +41,6 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  if (user && ehPublica) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/painel";
-    return NextResponse.redirect(url);
-  }
-
   if (user) {
     const { data: perfil } = await supabase
       .from("perfis")
@@ -55,16 +49,24 @@ export async function proxy(request: NextRequest) {
       .maybeSingle();
 
     if (!perfil?.ativo) {
+      if (ehPublica) return response;
       const url = request.nextUrl.clone();
       url.pathname = "/login";
       url.searchParams.set("erro", "inativo");
       return NextResponse.redirect(url);
     }
 
+    const rotaInicial = rotaInicialPorPerfil(perfil.papel);
+    if (ehPublica) {
+      const url = request.nextUrl.clone();
+      url.pathname = rotaInicial;
+      return NextResponse.redirect(url);
+    }
+
     const perfilLocal = mapaPerfis[perfil.papel];
     if (!podeAcessarRota(perfilLocal, pathname)) {
       const url = request.nextUrl.clone();
-      url.pathname = "/painel";
+      url.pathname = rotaInicial;
       return NextResponse.redirect(url);
     }
   }

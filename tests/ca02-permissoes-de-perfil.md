@@ -20,6 +20,10 @@
 4. Confirme que perfis comuns não acessam `/administracao/usuarios`.
 5. Confirme que um usuário ativo e desativado é bloqueado pelas políticas e pelo servidor.
 
+6. Com um perfil ativo de atendente, abra `/painel` e confirme redirecionamento para `/acompanhamento`, sem loop.
+7. Com um administrador ativo, confirme que a rota inicial continua sendo /painel.
+
 ## Resultado
 
 Acesso por perfil em implementação provisória conforme PV02. O cadastro administrativo real depende da fase seguinte de Administração.
+

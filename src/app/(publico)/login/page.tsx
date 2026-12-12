@@ -1,5 +1,3 @@
-import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
 import { entrar } from "./actions";
 import { Brand } from "@/components/ui";
 import { supabaseEstaConfigurado } from "@/lib/config";
@@ -29,16 +27,10 @@ export default async function LoginPage({
     );
   }
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (user) redirect("/painel");
   const mensagensErro: Record<string, string> = {
     campos: "Preencha o e-mail e a senha.",
     credenciais: "E-mail ou senha inválidos.",
-    inativo: "Este usuário está desativado.",
+inativo: "Seu perfil ainda não está ativo. Peça ao administrador para ativá-lo.",
     supabase: "O endereço do projeto Supabase não foi encontrado. Confira a Project URL e a chave pública do mesmo projeto no arquivo .env.local e reinicie o servidor.",
   };
 
