@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { rotaInicialPorPerfil } from "@/lib/permissoes";
 import { createClient } from "@/lib/supabase/server";
 
 export async function entrar(formData: FormData) {
@@ -10,7 +11,7 @@ export async function entrar(formData: FormData) {
   if (!email || !password) redirect("/login?erro=campos");
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
   if (error) {
     console.error("Falha ao autenticar no Supabase.", {
@@ -21,5 +22,16 @@ export async function entrar(formData: FormData) {
     redirect("/login?erro=credenciais");
   }
 
-  redirect("/painel");
+  const { data: perfil } = await supabase
+    .from("perfis")
+    .select("papel, ativo")
+    .eq("id", data.user.id)
+    .maybeSingle();
+
+  if (!perfil?.ativo) {
+    await supabase.auth.signOut();
+    redirect("/login?erro=inativo");
+  }
+
+  redirect(rotaInicialPorPerfil(perfil.papel));
 }
