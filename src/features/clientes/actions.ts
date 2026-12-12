@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
-export async function salvarCliente(formData: FormData) {
+async function persistirCliente(formData: FormData) {
   const supabase = await createClient();
   const id = String(formData.get("id") ?? "").trim();
   const nome = String(formData.get("nome") ?? "").trim();
@@ -25,12 +25,20 @@ export async function salvarCliente(formData: FormData) {
   };
 
   const query = id
-    ? supabase.from("clientes").update({ ...dados, atualizado_em: new Date().toISOString() }).eq("id", id)
-    : supabase.from("clientes").insert(dados);
+    ? await supabase.from("clientes").update({ ...dados, atualizado_em: new Date().toISOString() }).eq("id", id).select("id").single()
+    : await supabase.from("clientes").insert(dados).select("id").single();
 
-  const { error } = await query;
+  const { data, error } = query;
   if (error) return;
 
   revalidatePath("/atendimento/clientes");
-  return;
+  return { id: data.id };
+}
+
+export async function salvarCliente(formData: FormData): Promise<void> {
+  await persistirCliente(formData);
+}
+
+export async function criarClienteInline(formData: FormData) {
+  return persistirCliente(formData);
 }

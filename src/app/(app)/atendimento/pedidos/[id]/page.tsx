@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/ui";
 import { cancelarOrdemServico, formalizarOrdemServico } from "@/features/pedidos/actions";
 import { createClient } from "@/lib/supabase/server";
+import { formatarMoeda } from "@/lib/formatadores";
+import { ArteOS } from "@/features/pedidos/components/arte-os";
 
 export default async function DetalhePedidoPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -27,6 +29,7 @@ export default async function DetalhePedidoPage({ params }: { params: Promise<{ 
     .maybeSingle();
 
   if (!pedido) notFound();
+  const { data: arteAssinada } = pedido.arte_path ? await supabase.storage.from("artes-os").createSignedUrl(pedido.arte_path, 300) : { data: null };
   const cliente = Array.isArray(pedido.clientes) ? pedido.clientes[0] : pedido.clientes;
   const primeiroNome = <T,>(valor: T | T[] | null | undefined) => Array.isArray(valor) ? valor[0] : valor;
 
@@ -51,6 +54,7 @@ export default async function DetalhePedidoPage({ params }: { params: Promise<{ 
         <section className="panel">
           <div className="panel-head"><h2>Informações da OS</h2></div>
           <div className="commercial-grid">
+            <div><strong>Valor total</strong><p>{pedido.valor_total === null ? "Não informado" : formatarMoeda(Number(pedido.valor_total))}</p></div>
             <div><strong>Prazo</strong><p>{pedido.prazo_entrega ?? "Não informado"}</p></div>
             <div><strong>Situação</strong><p>{pedido.situacao}</p></div>
             <div><strong>Pagamento</strong><p>{pedido.situacao_pagamento}</p></div>
@@ -99,6 +103,7 @@ export default async function DetalhePedidoPage({ params }: { params: Promise<{ 
           </div>
         </section>
       </div>
+      <ArteOS osId={pedido.id} url={arteAssinada?.signedUrl ?? null} podeSubstituir={pedido.situacao === "pedido"} />
     </>
   );
 }

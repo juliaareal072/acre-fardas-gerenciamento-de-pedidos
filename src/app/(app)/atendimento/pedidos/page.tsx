@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/ui";
 import { createClient } from "@/lib/supabase/server";
+import { ModalNovoPedido } from "@/features/pedidos/components/modal-novo-pedido";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -62,6 +63,16 @@ export default async function PedidosPage({ searchParams }: { searchParams: Sear
   queryParams.delete("modal");
 
   const supabase = await createClient();
+  const [clientes, tecidos, cores, golas, mangas, modelos, tamanhos, estampas] = await Promise.all([
+    supabase.from("clientes").select("id,nome").order("nome"),
+    supabase.from("tecidos").select("id,nome").eq("ativo", true).order("nome"),
+    supabase.from("cores").select("id,nome,amostra").eq("ativo", true).order("nome"),
+    supabase.from("golas").select("id,nome").eq("ativo", true).order("nome"),
+    supabase.from("mangas").select("id,nome").eq("ativo", true).order("nome"),
+    supabase.from("modelos").select("id,nome").eq("ativo", true).order("nome"),
+    supabase.from("tamanhos").select("id,nome").eq("ativo", true).order("nome"),
+    supabase.from("tipos_estampa").select("id,nome").eq("ativo", true).order("nome"),
+  ]);
   const { data: pedidos, error } = await supabase
     .from("ordens_servico")
     .select("id, numero, situacao, prazo_entrega, observacoes, atualizado_em, clientes (nome), itens_os (quantidade)")
@@ -112,6 +123,7 @@ export default async function PedidosPage({ searchParams }: { searchParams: Sear
         subtitle="Do primeiro atendimento à entrega, acompanhe cada pedido."
         action={<Link className="button primary" href={criarPedido}>＋ Criar pedido</Link>}
       />
+      {primeiroParametro(parametros.modal) === "nova" && <ModalNovoPedido catalogos={{ clientes: clientes.data ?? [], tecidos: tecidos.data ?? [], cores: cores.data ?? [], golas: golas.data ?? [], mangas: mangas.data ?? [], modelos: modelos.data ?? [], tamanhos: tamanhos.data ?? [], estampas: estampas.data ?? [] }} />}
 
       <section className="orders-toolbar" aria-label="Filtros de pedidos">
         <nav className="orders-tabs" aria-label="Situação dos pedidos">
