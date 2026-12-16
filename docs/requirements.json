@@ -145,7 +145,8 @@
    "criterios_aceite": [
     "CA01"
    ],
-   "implementacao": "parcial"
+   "implementacao": "parcial",
+   "validacao_implementacao": "CA01: login e destino por perfil validados com Supabase simulado na porta 3000. Pendente homologação com contas reais."
   },
   {
    "id": "RF02",
@@ -178,7 +179,8 @@
    "criterios_aceite": [
     "CA02"
    ],
-   "implementacao": "parcial"
+   "implementacao": "parcial",
+   "validacao_implementacao": "CA02: perfil desativado durante a sessão ou ausente retorna ao login sem loop. Desativação administrativa real pendente."
   },
   {
    "id": "RF05",
@@ -189,7 +191,8 @@
    "criterios_aceite": [
     "CA02"
    ],
-   "implementacao": "parcial"
+   "implementacao": "parcial",
+   "validacao_implementacao": "CA02: o proxy bloqueou as rotas administrativas para os quatro perfis comuns em simulação. RLS real pendente de homologação."
   },
   {
    "id": "RF06",
@@ -200,7 +203,8 @@
    "criterios_aceite": [
     "CA01"
    ],
-   "implementacao": "implementado"
+   "implementacao": "implementado",
+   "validacao_implementacao": "CA01: após sair, o acesso ao painel retorna ao login para os cinco perfis com Supabase simulado."
   },
   {
    "id": "RF07",
@@ -233,7 +237,8 @@
    "criterios_aceite": [
     "CA03"
    ],
-   "implementacao": "parcial"
+   "implementacao": "parcial",
+   "validacao_implementacao": "Quadro de consulta por setor disponível; sem fonte real para distribuir as peças por etapa."
   },
   {
    "id": "RF10",
@@ -244,7 +249,8 @@
    "criterios_aceite": [
     "CA03"
    ],
-   "implementacao": "parcial"
+   "implementacao": "parcial",
+   "validacao_implementacao": "Prazo no fuso do Acre, atraso textual e exclusão de finalizados validados em isolamento no quadro."
   },
   {
    "id": "RF11",
@@ -255,7 +261,8 @@
    "criterios_aceite": [
     "CA03"
    ],
-   "implementacao": "parcial"
+   "implementacao": "parcial",
+   "validacao_implementacao": "Busca, etapa, prazo e ordenação combinados no quadro. Filtro por etapa depende do andamento por item."
   },
   {
    "id": "RF12",
@@ -266,7 +273,8 @@
    "criterios_aceite": [
     "CA03"
    ],
-   "implementacao": "parcial"
+   "implementacao": "parcial",
+   "validacao_implementacao": "Ficha de consulta do quadro validada isoladamente; integração com conta administrativa real pendente."
   },
   {
    "id": "RF13",
@@ -574,7 +582,8 @@
    "criterios_aceite": [
     "CA11"
    ],
-   "implementacao": "parcial"
+   "implementacao": "parcial",
+   "validacao_implementacao": "Download autenticado do quadro com validação de perfil testado em isolamento. Falta validar com arquivo real e RLS."
   },
   {
    "id": "RF41",
@@ -893,7 +902,8 @@
    "criterios_aceite": [
     "CA18"
    ],
-   "implementacao": "parcial"
+   "implementacao": "parcial",
+   "validacao_implementacao": "Quadro consulta OS e itens da sessão Supabase. CA18 entre contas reais ainda pendente."
   },
   {
    "id": "RF70",
@@ -926,7 +936,8 @@
    "criterios_aceite": [
     "CA18"
    ],
-   "implementacao": "parcial"
+   "implementacao": "parcial",
+   "validacao_implementacao": "Quadro e ficha agrupam saldos por item quando disponíveis. API sem relação etapas_item; OS sem distribuição continuam consultáveis."
   },
   {
    "id": "RF73",
@@ -1016,7 +1027,8 @@
    "criterios_aceite": [
     "CA25"
    ],
-   "implementacao": "nao_avaliado"
+   "implementacao": "nao_avaliado",
+   "validacao_implementacao": "CA25 do quadro verificado em componentes isolados a 360, 930 e 1366 px."
   },
   {
    "id": "RNF04",
@@ -1104,7 +1116,8 @@
    "criterios_aceite": [
     "CA33"
    ],
-   "implementacao": "parcial"
+   "implementacao": "parcial",
+   "validacao_implementacao": "CA33 do quadro: nomes de cores, situações e avisos de prazo por texto, com teste isolado."
   },
   {
    "id": "RNF12",
@@ -1115,7 +1128,8 @@
    "criterios_aceite": [
     "CA34"
    ],
-   "implementacao": "parcial"
+   "implementacao": "parcial",
+   "validacao_implementacao": "CA34: desenvolvimento fixado em localhost:3000; segunda instância recusada sem troca de porta. Instalação limpa não revalidada."
   },
   {
    "id": "RNF13",

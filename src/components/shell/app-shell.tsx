@@ -3,11 +3,12 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { Brand } from "@/components/ui";
-import { Nav } from "@/components/ui/nav";
+import { Nav, rotaAtiva } from "@/components/ui/nav";
 import { sair } from "@/app/(app)/actions/auth";
 
-const nomesDasTelas: Array<{ href: string; label: string; icon: string }> = [
+const nomesDasTelas = [
   { href: "/painel", label: "Painel gerencial", icon: "▦" },
+  { href: "/acompanhamento", label: "Quadro de pedidos", imagem: "/icons/quadro-de-pedidos.png" },
   { href: "/atendimento/pedidos", label: "Atendimento", icon: "▤" },
   { href: "/corte", label: "Corte", icon: "✂" },
   { href: "/sublimacao", label: "Sublimação", icon: "▧" },
@@ -21,7 +22,7 @@ function iniciais(nome: string) {
 }
 
 function telaAtual(pathname: string) {
-  const tela = nomesDasTelas.find(({ href }) => pathname === href || pathname.startsWith(`${href}/`));
+  const tela = nomesDasTelas.find(({ href }) => rotaAtiva(pathname, href));
   if (tela) return tela.label;
   if (pathname.startsWith("/acompanhamento")) return "Acompanhamento";
   if (pathname.startsWith("/administracao")) return "Administração";

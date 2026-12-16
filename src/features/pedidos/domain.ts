@@ -9,7 +9,7 @@ export type ItemPedido = {
   quantidade: number;
 };
 
-export function calcularTotalPecas(itens: ItemPedido[]): number {
+export function calcularTotalPecas(itens: ReadonlyArray<Pick<ItemPedido, "quantidade">>): number {
   return itens.reduce((total, item) => total + item.quantidade, 0);
 }
 

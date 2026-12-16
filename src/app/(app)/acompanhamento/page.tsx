@@ -1,5 +1,5 @@
-import Aplicacao from "@/features/prototipo/components/aplicacao";
+import PaginaQuadro from "@/features/acompanhamento/pagina";
 
 export default function AcompanhamentoPage() {
-  return <Aplicacao />;
+  return <PaginaQuadro />;
 }
