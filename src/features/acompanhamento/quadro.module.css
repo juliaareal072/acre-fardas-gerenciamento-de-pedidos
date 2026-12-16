@@ -1,0 +1,222 @@
+.quadro {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.quadro :global(.eyebrow) { color: var(--green-2); }
+.quadro :global(.page-title) { font-size: 30px; color: var(--ink); }
+.quadro :global(.page-subtitle) { color: #647773; line-height: 1.55; }
+
+.filtros {
+  display: grid;
+  grid-template-columns: minmax(250px, 1fr) repeat(3, minmax(155px, 18%));
+  gap: 10px;
+  margin: 22px 0 18px;
+}
+
+.filtros > * {
+  width: 100%;
+  min-width: 0;
+  height: 41px;
+  background: white;
+  color: #344f4a;
+  border: 1px solid #dce5e2;
+  border-radius: 8px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.filtros input::placeholder { color: #70817e; }
+.quadro :focus-visible { outline: 2px solid var(--green-2); outline-offset: 2px; }
+
+.faixa {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(210px, 1fr));
+  gap: 12px;
+  align-items: start;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding-bottom: 12px;
+  scrollbar-color: #a8bcb6 transparent;
+}
+
+.coluna {
+  min-width: 0;
+  padding: 12px;
+  background: #edf2f0;
+  border: 1px solid #e1eae6;
+  border-radius: 12px;
+}
+
+.coluna h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 12px;
+  font: 700 14px 'DM Sans', sans-serif;
+  color: #294b45;
+}
+
+.coluna h2 span {
+  min-width: 24px;
+  padding: 0 5px;
+  text-align: center;
+  background: white;
+  border-radius: 99px;
+  font: 700 12px/24px 'DM Sans', sans-serif;
+  color: #516b64;
+}
+
+.coluna > p, .nota {
+  color: #5f736d;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 10px 0 14px;
+}
+
+.coluna > p { text-align: center; margin: 24px 0; font-size: 12px; }
+.cartao {
+  padding: 6px;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px #163c3410;
+  outline: 1px solid #244b400a;
+  overflow-wrap: anywhere;
+}
+
+.coluna .cartao + .cartao { margin-top: 12px; }
+.cartao > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  background: white;
+  border-radius: 7px;
+  color: #61736f;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.cartao strong { font-size: 14px; color: var(--ink); }
+.cartao strong + strong { margin-bottom: 4px; }
+.atraso { font-weight: 700; color: var(--danger); }
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  color: var(--green);
+  border: 1px solid #d5e1dd;
+  border-radius: 7px;
+  padding: 7px 13px;
+  font: 700 12px/1.4 'DM Sans', sans-serif;
+}
+
+.botao:hover, .ficha header button:hover { background: var(--mint-2); }
+.cartao .botao { align-self: flex-start; margin-top: 7px; }
+.lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 12px; }
+.lista .cartao { padding: 3px; background: white; border: 1px solid var(--line); }
+
+.aviso {
+  min-height: 170px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  color: #637570;
+  background: white;
+  border: 1px dashed #d5e1dd;
+  border-radius: 12px;
+}
+
+.aviso strong { font: 800 16px Manrope, sans-serif; color: var(--ink); }
+.aviso[role="alert"] { color: var(--danger); }
+
+.ficha {
+  padding: 0;
+  width: min(760px, calc(100% - 28px));
+  max-width: none;
+  max-height: 90dvh;
+  border: none;
+  border-radius: 16px;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+
+.ficha[open] { display: flex; flex-direction: column; }
+.ficha::backdrop { background: #0c302a80; }
+:global(body):has(.ficha[open]) { overflow: hidden; }
+.ficha header, .ficha footer {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: space-between;
+  padding: 15px 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ficha h2 { margin: 0; font: 800 19px Manrope, sans-serif; color: var(--ink); }
+.ficha header button {
+  border: none;
+  color: var(--green);
+  background: transparent;
+  font-size: 24px;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.ficha footer { justify-content: flex-end; border-top: 1px solid var(--line); border-bottom: none; }
+.corpo { padding: 20px 22px; overflow-y: auto; overscroll-behavior: contain; }
+.corpo h3 { margin: 20px 0 8px; font: 800 15px Manrope, sans-serif; color: var(--ink); }
+.corpo p { white-space: pre-wrap; margin: 0 0 10px; line-height: 1.5; }
+.corpo dl {
+  background: var(--mint-2);
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 0;
+}
+
+.corpo dt { color: #5c706b; font-size: 12px; }
+.corpo dd { margin: 4px 0 0; font-weight: 700; }
+.corpo table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.corpo th, .corpo td { padding: 10px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.corpo th { color: #506863; background: #f6f8f7; }
+.especificacoes { display: grid; gap: 3px; }
+.especificacoes i { display: inline-block; width: 12px; height: 12px; border: 1px solid #0002; border-radius: 3px; vertical-align: middle; }
+
+@container (max-width: 800px) {
+  .filtros { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filtros input { grid-column: 1 / -1; }
+}
+
+@container (max-width: 510px) {
+  .filtros { grid-template-columns: 1fr; }
+  .quadro :global(.page-title) { font-size: 25px; }
+}
+
+@media (min-width: 721px) and (max-width: 1080px) {
+  :global(body):has(.quadro) :global(.topbar) { gap: 16px; padding: 0 20px; }
+  :global(body):has(.quadro) :global(.top-date) { display: none; }
+  :global(body):has(.quadro) :global(.brand) { min-width: auto; }
+  :global(body):has(.quadro) :global(.userbox) { min-width: 0; overflow-wrap: anywhere; }
+  :global(body):has(.quadro) :global(.avatar) { flex-shrink: 0; }
+}
+
+@media (max-width: 640px) {
+  .corpo { padding: 15px; }
+  .corpo dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .corpo thead { position: absolute; clip-path: inset(50%); }
+  .corpo tr { display: block; border-top: 1px solid var(--line); padding: 8px 0; }
+  .corpo td { display: grid; grid-template-columns: 86px 1fr; gap: 8px; border: none; padding: 4px 0; }
+  .corpo td::before { content: attr(data-label); font-weight: 700; }
+  .ficha header, .ficha footer { padding: 12px 15px; }
+  .ficha h2 { font-size: 16px; }
+}

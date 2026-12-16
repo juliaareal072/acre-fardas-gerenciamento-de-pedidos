@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { supabaseEstaConfigurado } from "@/lib/config";
 import { Brand } from "@/components/ui";
 import { AppShell } from "@/components/shell/app-shell";
+import { perfisPorPapel } from "@/lib/permissoes";
 
 export default async function LayoutAplicacao({ children }: { children: ReactNode }) {
   if (!supabaseEstaConfigurado()) {
@@ -40,14 +41,7 @@ export default async function LayoutAplicacao({ children }: { children: ReactNod
 
   if (!perfil?.ativo) redirect("/login?erro=inativo");
 
-  const mapaPerfis: Record<string, string> = {
-    administrador: "Administrador",
-    atendente: "Atendente",
-    cortador: "Cortador",
-    sublimacao: "Operador de sublimação",
-    confeccao: "Confecção",
-  };
-
-  const papel = mapaPerfis[perfil.papel] ?? "Atendente";
+  const papel = perfisPorPapel[perfil.papel];
+  if (!papel) redirect("/login?erro=inativo");
   return <PerfilProvider perfil={papel}><AppShell nome={perfil.nome ?? user.email ?? "Usuário"} papel={papel}>{children}</AppShell></PerfilProvider>;
 }

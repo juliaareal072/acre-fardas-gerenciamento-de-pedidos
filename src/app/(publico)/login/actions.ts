@@ -21,5 +21,5 @@ export async function entrar(formData: FormData) {
     redirect("/login?erro=credenciais");
   }
 
-  redirect("/painel");
+  redirect("/");
 }

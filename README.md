@@ -13,9 +13,9 @@ npm ci
 npm run dev
 ```
 
-Depois, acesse http://localhost:3000 no navegador.
+Depois, acesse http://localhost:3000 no navegador. O comando de desenvolvimento usa apenas a porta 3000. Se o projeto já estiver rodando, use a instância aberta. Para reiniciar, pressione Ctrl+C no terminal do servidor antes de executar `npm run dev` novamente.
 
-O arquivo `.env.example` documenta as variáveis públicas usadas pelos clientes Supabase. Para configurar um ambiente Supabase, copie-o para `.env.local` e substitua os valores pelos do projeto; não versione credenciais. A interface atual ainda usa dados locais no navegador e não depende de uma conexão Supabase configurada.
+O login requer Supabase Auth. Copie `.env.example` para `.env.local` e substitua os valores pelos do projeto; não versione credenciais. Os dados do protótipo ainda usam armazenamento local.
 
 Se as variáveis não estiverem configuradas, o projeto abre uma tela informativa em vez de interromper a execução. Configure `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`, reinicie `npm run dev` e aplique as migrações em `supabase/migrations/`.
 
@@ -33,4 +33,12 @@ Para executar a versão de produção:
 npm start
 ```
 
-Os registros continuam salvos no `localStorage` do navegador; esta recriação não sincroniza dados entre dispositivos nem com o sistema original. A entrada de demonstração usa a conta `administrador@acre.test`; a tela de login não valida senha e não representa autenticação real.
+Use uma conta do Supabase Auth com registro em `public.perfis`. Administradores ativos entram em `/painel` e os demais perfis ativos em `/acompanhamento`. Contas sem perfil ativo permanecem no login. Veja os roteiros [CA01](tests/ca01-sessao-com-credenciais.md) e [CA02](tests/ca02-permissoes-de-perfil.md).
+
+## Quadro de pedidos
+
+Abra [Quadro de pedidos](http://localhost:3000/acompanhamento) com uma conta ativa. A consulta usa a sessão do Supabase, sem dados locais de demonstração. As rotas por etapa continuam disponíveis, inclusive `/acompanhamento/pronta` (Entrega). Apontamentos permanece separado.
+
+Sem a relação de andamento por item descrita na seção 11.2 da especificação, as OS abertas ficam disponíveis abaixo das colunas, sem estimativas por etapa. Não é necessário alterar o banco para consultá-las. Consulte as [decisões de integração](docs/DECISOES.md) e o [roteiro de validação](tests/ca18-quadro-de-pedidos.md).
+
+Para executar os testes isolados do quadro com suporte nativo a TypeScript (Node.js 22.18+ ou 24+), use `node --test tests/quadro-de-pedidos.test.mjs`. Esses testes não gravam dados no Supabase.
